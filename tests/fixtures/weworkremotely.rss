@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss">
+  <channel>
+    <title>We Work Remotely: Remote jobs in design, programming, marketing and more</title>
+    <link>https://weworkremotely.com/remote-jobs.rss</link>
+    <description>We Work Remotely: Remote jobs in design, programming, marketing and more</description>
+    <language>en-US</language>
+    <ttl>60</ttl>
+    <item>
+      <media:content url="https://wwr-pro.s3.amazonaws.com/logos/0171/6623/logo.gif" type="image/png"/>
+      <title>Lemon.io: Senior React Full-stack Developer</title>
+      <region>Anywhere in the World</region>
+      <country>🇦🇩 Andorra, 🇦🇪 United Arab Emirates, 🇦🇱 Albania, 🇦🇷 Argentina, 🇦🇹 Austria, 🇦🇺 Australia, 🇧🇦 Bosnia and Herzegovina, 🇧🇪 Belgium, 🇧🇬 Bulgaria, 🇧🇴 Bolivia (Plurinational State of), 🇧🇷 Brazil, 🇧🇿 Belize, 🇨🇦 Canada, 🇨🇭 Switzerland, 🇨🇱 Chile, 🇨🇴 Colombia, 🇨🇷 Costa Rica, 🇨🇾 Cyprus, 🇨🇿 Czechia, 🇩🇪 Germany, 🇩🇰 Denmark, 🇩🇴 Dominican Republic, 🇪🇨 Ecuador, 🇪🇪 Estonia, 🇪🇸 Spain, 🇫🇮 Finland, 🇫🇷 France, 🇬🇧 United Kingdom of Great Britain and Northern Ireland, 🇬🇷 Greece, 🇬🇹 Guatemala, 🇭🇳 Honduras, 🇭🇷 Croatia, 🇭🇹 Haiti, 🇮🇩 Indonesia, 🇮🇪 Ireland, 🇮🇱 Israel, 🇮🇸 Iceland, 🇮🇹 Italy, 🇯🇲 Jamaica, 🇯🇵 Japan, 🇰🇷 Korea (Republic of), 🇱🇮 Liechtenstein, 🇱🇹 Lithuania, 🇱🇺 Luxembourg, 🇱🇻 Latvia, 🇲🇦 Morocco, 🇲🇨 Monaco, 🇲🇩 Moldova (Republic of), 🇲🇪 Montenegro, 🇲🇰 North Macedonia, 🇲🇹 Malta, 🇲🇽 Mexico, 🇲🇾 Malaysia, 🇳🇱 Netherlands, 🇳🇴 Norway, 🇳🇿 New Zealand, 🇵🇦 Panama, 🇵🇪 Peru, 🇵🇬 Papua New Guinea, 🇵🇭 Philippines, 🇵🇱 Poland, 🇵🇷 Puerto Rico, 🇵🇹 Portugal, 🇵🇾 Paraguay, 🇷🇴 Romania, 🇸🇦 Saudi Arabia, 🇸🇪 Sweden, 🇸🇬 Singapore, 🇸🇮 Slovenia, 🇸🇰 Slovakia, 🇸🇻 El Salvador, 🇹🇭 Thailand, 🇺🇦 Ukraine, 🇺🇸 United States of America, 🇺🇾 Uruguay, 🇻🇳 Viet Nam, and 🇿🇦 South Africa</country>
+      <state>Delaware</state>
+      <skills>AWS, Azure, CRM, Java, Node.js, Python, React, Engineer, Developer, Full Stack Dev, Full Time, English, GCP, TypeScript, and Spring Boot</skills>
+      <category>Full-Stack Programming</category>
+      <type>Full-Time</type>
+      <description>&lt;img src="https://we-work-remotely.imgix.net/logos/0171/6623/logo.gif?ixlib=rails-4.0.0&amp;w=50&amp;h=50&amp;dpr=2&amp;fit=fill&amp;auto=compress" /&gt;
+
+&lt;p&gt;
+  &lt;strong&gt;Headquarters:&lt;/strong&gt; New York, NY
+    &lt;br /&gt;&lt;strong&gt;URL:&lt;/strong&gt; &lt;a href="https://lemon.io"&gt;https://lemon.io&lt;/a&gt;
+&lt;/p&gt;
+
+&lt;p&gt;&lt;a href="https://lemon.io/for-developers/?utm_source=weworkremotely&amp;amp;utm_medium=job_ad&amp;amp;utm_campaign=supply_en_react_node/python/java_dec_2026_job_ad"&gt;Lemon.io&lt;/a&gt; helps companies in the US and Europe hire experienced engineers, from funded startups to teams at Klarna, Retool, Pinterest, and 250+ other companies. We’ve been doing this since 2015, and more than 1,500 companies have hired engineers through us.&lt;/p&gt;
+&lt;p&gt;New roles for Senior React Full-stack Engineers come in all the time, and several are open right now.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Two ways to work with clients&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Contract:&lt;/strong&gt; most roles are contract-based. You join the client’s team and work as part of it.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Direct hire:&lt;/strong&gt; some clients hire engineers full-time, and we support you through the process.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Because companies trust our vetting, applying through &lt;a href="https://lemon.io/for-developers/?utm_source=weworkremotely&amp;amp;utm_medium=job_ad&amp;amp;utm_campaign=supply_en_react_node/python/java_dec_2026_job_ad"&gt;Lemon.io&lt;/a&gt; is often a shortcut. You get to the client faster than going through their full hiring process on your own.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;What you get&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Competitive rate, based on your seniority and skills&lt;/li&gt;
+&lt;li&gt;We find the projects. No client hunting or rate negotiations. We match you manually based on your skills and preferences.&lt;/li&gt;
+&lt;li&gt;Flexible schedule. Work async or with a small overlap with the team’s hours.&lt;/li&gt;
+&lt;li&gt;No micromanagement, no screen trackers&lt;/li&gt;
+&lt;li&gt;Direct work with clients, most of them with technical backgrounds&lt;/li&gt;
+&lt;li&gt;Ongoing support from your application through every project, plus a community of engineers from 75+ countries&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Who we’re looking for&lt;br&gt;Senior React &amp;amp; Python Developers with:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;5+ years of software development experience.&lt;/li&gt;
+&lt;li&gt;Relevant commercial experience, meeting one of these combinations:&lt;br&gt;React.js 3+ years &amp;amp; Python 3+ years&lt;br&gt;React.js 2+ years &amp;amp; Python 5+ years&lt;br&gt;React.js 5+ years &amp;amp; Python 2+ years&lt;/li&gt;
+&lt;li&gt;Experience with AWS, GCP, or Azure is required.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Apply &lt;a href="https://lemon.io/for-developers/?utm_source=weworkremotely&amp;amp;utm_medium=job_ad&amp;amp;utm_campaign=supply_en_react_node/python/java_dec_2026_job_ad"&gt;here&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Senior Node &amp;amp; React Developers with:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;5+ years of software development experience&lt;/li&gt;
+&lt;li&gt;Relevant commercial experience, meeting one of these combinations:&lt;br&gt;React.js: 3+ years, Node.js: 5+ years&lt;br&gt;React.js: 5+ years, Node.js: 3+ years&lt;/li&gt;
+&lt;li&gt;2+ years of commercial experience with Next.js&lt;/li&gt;
+&lt;li&gt;Expertise in TypeScript, AWS and AI-assisted coding is a must.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Apply &lt;a href="https://lemon.io/for-developers/?utm_source=weworkremotely&amp;amp;utm_medium=job_ad&amp;amp;utm_campaign=supply_en_react_node/python/java_dec_2026_job_ad"&gt;here&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Senior Java &amp;amp; React Developers (Europe) with:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;4+ years of software development experience&lt;/li&gt;
+&lt;li&gt;3+ years of experience with Java&amp;nbsp;&lt;/li&gt;
+&lt;li&gt;3+ years of experience with React.js&lt;/li&gt;
+&lt;li&gt;3+ years of experience with Spring Boot&lt;/li&gt;
+&lt;li&gt;Experience in CRM projects&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Apply &lt;a href="https://me.lemon.io/view-project/68902352655?utm_source=weworkremotely&amp;amp;utm_medium=job_ad&amp;amp;utm_campaign=supply_en_react_node/python/java_dec_2026_job_ad"&gt;here&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;We also have projects for Senior React &amp;amp; Java/Spring Boot Developers, where experience in CRM projects and a European location are not mandatory. They can apply &lt;a href="https://lemon.io/for-developers/?utm_source=weworkremotely&amp;amp;utm_medium=job_ad&amp;amp;utm_campaign=supply_en_react_node/python/java_dec_2026_job_ad"&gt;here&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Other requirements:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;You own problems end-to-end: you identify the issue, design and build the solution, and ship it to production.&lt;/li&gt;
+&lt;li&gt;You can demonstrate business impact with concrete results (e.g., faster processing, lower costs, more users, fewer incidents).&lt;/li&gt;
+&lt;li&gt;You have advanced English: you discuss business topics, explain your decisions, raise issues early, and present yourself and your results confidently on client calls.&lt;/li&gt;
+&lt;li&gt;You work remotely on a full-time basis and deliver independently, without close supervision.&lt;/li&gt;
+&lt;li&gt;You ramp up quickly and start shipping within your first few weeks.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;How it works&lt;/strong&gt;&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Apply and complete your profile&lt;/li&gt;
+&lt;li&gt;Verify your role&lt;/li&gt;
+&lt;li&gt;Once approved, we match you with a project. Typical time to first project: 3 weeks&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Ready? Apply and join the &lt;a href="https://lemon.io/for-developers/?utm_source=weworkremotely&amp;amp;utm_medium=job_ad&amp;amp;utm_campaign=supply_en_react_node/python/java_dec_2026_job_ad"&gt;Lemon.io&lt;/a&gt; community.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;NOT YOUR TECH STACK?&lt;/strong&gt;&lt;br&gt;We’re placing senior tech professionals with 4+ years of commercial experience in the following roles: AI Automation Architect, AI Engineer, Animator, Architect (Golang), Architect (Python), Back-end: Golang Developer, Back-end: Magento 2 / Adobe Commerce Developer, Back-end: Node &amp;amp; TypeScript Developer, Back-end: Python &amp;amp; LLM Developer, Back-end: Python &amp;amp; Node Developer, Back-end: Rust Developer, Back-end: TypeScript Developer, BAS Integration Engineer, Blockchain: Solana Developer, Blockchain: Solidity Developer, C++ Developer, Data Annotator, Data Architect, Data Engineer, DevOps Engineer, Electron Developer, Embedded Software Engineer, Front-end: Vue &amp;amp; Nuxt Developer, Full-Stack: Angular &amp;amp; .NET Developer, Full-Stack: Angular &amp;amp; Node Developer, Full-Stack: PHP &amp;amp; Angular Developer, Full-Stack: Python &amp;amp; Vue Developer, Full-Stack: React &amp;amp; .NET Developer, Full-Stack: React &amp;amp; Golang Developer, Full-Stack: React &amp;amp; Ruby Developer, Full-Stack: Svelte Developer, Full-Stack: Vue &amp;amp; .NET Developer, Full-Stack/Mobile: React Native &amp;amp; Node Developer, Full-Stack/Mobile: React Native &amp;amp; Python Developer, Full-Stack/Mobile: React Native &amp;amp; Ruby Developer, Infrastructure Security Engineer, Machine Learning Engineer, Manual QA Engineer, Mobile: Android &amp;amp; iOS Developer, MLOps Engineer, Network Operations Engineer, Observability Engineer, Platform Engineer, Product Manager, Project Manager, SAP Integration Engineer, Scala Developer, Senior Product Director, Shopify Developer, Site Reliability Engineer, Software Engineer for AI Data Center Infrastructure, Software Engineer for Infra Agent Systems, Solutions Architect, Storage Engineer, Storage Infrastructure Engineer – Ceph Platform, UI/UX Designer, Unreal Engine Engineer, Web &amp;amp; Blockchain Developer, and WordPress Developer. Reach out!&lt;/p&gt;
+&lt;p&gt;We do not provide visa assistance, and our cooperation model does not include the benefits typically offered with direct hire.&lt;/p&gt;
+&lt;p&gt;We work with developers based in 75+ eligible countries across Europe, Latin America and the Caribbean, the U.S. and Canada, selected countries in Asia and the Middle East (Japan, Singapore, South Korea, the Philippines, Indonesia, Malaysia, Vietnam, Thailand, Saudi Arabia, the UAE, and Israel), Oceania (Australia, New Zealand, and Papua New Guinea), and Africa (Morocco and South Africa).&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;To apply:&lt;/strong&gt; &lt;a href="https://weworkremotely.com/remote-jobs/lemon-io-senior-react-full-stack-developer-9?utm_source=rss&amp;amp;utm_medium=feed&amp;amp;utm_campaign=remote-full-stack-programming-jobs"&gt;https://weworkremotely.com/remote-jobs/lemon-io-senior-react-full-stack-developer-9?utm_source=rss&amp;amp;utm_medium=feed&amp;amp;utm_campaign=remote-full-stack-programming-jobs&lt;/a&gt;&lt;/p&gt;
+</description>
+      <pubDate>Tue, 22 Dec 2026 18:58:07 +0000</pubDate>
+      <expires_at>Thu, 21 Jan 2027 18:58:07 +0000</expires_at>
+      <guid>https://weworkremotely.com/remote-jobs/lemon-io-senior-react-full-stack-developer-9</guid>
+      <link>https://weworkremotely.com/remote-jobs/lemon-io-senior-react-full-stack-developer-9?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-full-stack-programming-jobs</link>
+    </item>

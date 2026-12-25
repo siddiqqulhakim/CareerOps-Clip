@@ -1,0 +1,613 @@
+{
+ "results": [
+  {
+   "hits": [
+    {
+     "city": {
+      "country_id": "365832f3-641f-4f3a-b8c6-6932d1deb5fe",
+      "country_name": "Indonesia",
+      "id": "4bfed6fc-8ba2-48b5-b70b-c0050a3a9d41",
+      "name": "Jakarta",
+      "work_country_name": "Indonesia"
+     },
+     "company": {
+      "avatar": "https://cdn.techinasia.com/data/images/630dfae1e5c3d8f5f7d6d8fb5bcb5d68.png",
+      "entity_id": "e54decbd-1bbb-49e4-97ef-8dbcd27668e6",
+      "entity_slug": "kumparancom",
+      "entity_locations": [
+       {
+        "city_id": "",
+        "city_name": null,
+        "country_id": "365832f3-641f-4f3a-b8c6-6932d1deb5fe",
+        "country_name": "Indonesia",
+        "id": "ac3421c5-6965-4f53-ab84-ed127944238d",
+        "type": "hq"
+       }
+      ],
+      "id": "6a8444ab-b496-45d3-900c-c079b40c39bc",
+      "name": "Kumparan",
+      "employee_count": "201 - 500",
+      "employee_min_count": 201,
+      "employee_max_count": 500,
+      "employee_rating": null
+     },
+     "currency": {
+      "currency_code": "IDR",
+      "currency_symbol": "Rp",
+      "id": "4886deb5-ba2b-4234-b7a2-f0776e1c9eb0",
+      "name": "Indonesian Rupiahs"
+     },
+     "description": "<p><strong>Scope of Work</strong>:</p>\n<ul>\n  <li>Conduct product and audience research to identify content opportunities, trends, and relevant creative approaches.</li>\n  <li>Develop creative content concepts, including content angles, hooks, storytelling, scripts, and CTAs based on product and audience insights.</li>\n  <li>Handle end-to-end content production, including video shooting, editing, and publishing across relevant digital platforms.</li>\n  <li>Create engaging product-focused content through effective visual storytelling, product demonstrations, and creative execution.</li>\n  <li>Monitor and analyze content performance to identify trends, evaluate engagement, and optimize content strategies.</li>\n  <li>Manage content production timelines and ensure consistent output in accordance with targets and quality standards.</li>\n  <li>Collaborate with cross-functional teams to align content development, product information, and publishing activities.</li>\n</ul>\n<p><strong>Job Requirements</strong>:</p>\n<ul>\n  <li>Bachelor's degree in Communication, Marketing, Multimedia, or a related field.</li>\n  <li>Minimum 1 year of experience in content creation or social media; fresh graduates with relevant portfolios are welcome to apply.</li>\n  <li>Creative mindset with strong storytelling and content ideation skills.</li>\n  <li>Familiarity with social media platforms such as Instagram, TikTok, and YouTube.</li>\n  <li>Proficiency in video editing and content production tools such as CapCut, VN, or equivalent.</li>\n  <li>Good understanding of social media trends, audience behavior, and digital content formats.</li>\n  <li>Strong writing skills with the ability to create engaging scripts, captions, and other content copy.</li>\n  <li>Portfolio showcasing previous content creation work.</li>\n</ul>",
+     "experience": "1-3",
+     "experience_max": 3,
+     "experience_min": 1,
+     "expires_at": "2027-02-22 11:12:46",
+     "external_link": "https://kumparan.darwinbox.com/ms/candidatev2/main/careers/allJobs",
+     "has_equity": 0,
+     "id": "da59aab7-dea6-4c98-b070-429fe6dee3ce",
+     "industries": [
+      {
+       "id": "e5966cca-08d3-44d1-885d-8fb81c22812a",
+       "name": "News",
+       "slug": "news",
+       "vertical_name": "Media"
+      }
+     ],
+     "is_boosted": true,
+     "is_remote": 0,
+     "is_salary_visible": 1,
+     "job_skills": [
+      {
+       "id": "aebbfee8-fe28-4051-b8c1-1475e485c9b6",
+       "name": "Social Media"
+      },
+      {
+       "id": "d1826e2b-d059-4bfd-879b-17e403a78e26",
+       "name": "Content Creation"
+      },
+      {
+       "id": "e6b5ae5f-a576-4d17-8eb3-7d7c138bee06",
+       "name": "Content Strategy"
+      }
+     ],
+     "job_type": {
+      "id": "c083592d-7d77-476f-8682-f62007c93851",
+      "name": "Contract"
+     },
+     "position": {
+      "id": "5621cfa2-a5fb-4769-852e-f2353cbefb17",
+      "name": "Media & Journalism"
+     },
+     "published_at": "2026-12-24 11:12:46",
+     "salary_avg": 0,
+     "salary_max": 0,
+     "salary_min": 0,
+     "starts_featuring_at": null,
+     "taxonomies": [],
+     "title": "Content Creator",
+     "tz_offset_max": null,
+     "tz_offset_min": null,
+     "vacancy_count": 1,
+     "work_arrangement": "on-site",
+     "objectID": "da59aab7-dea6-4c98-b070-429fe6dee3ce",
+     "_highlightResult": {
+      "city": {
+       "name": {
+        "value": "Jakarta",
+        "matchLevel": "none",
+        "matchedWords": []
+       },
+       "work_country_name": {
+        "value": "Indonesia",
+        "matchLevel": "none",
+        "matchedWords": []
+       }
+      },
+      "company": {
+       "name": {
+        "value": "Kumparan",
+        "matchLevel": "none",
+        "matchedWords": []
+       }
+      },
+      "industries": [
+       {
+        "name": {
+         "value": "News",
+         "matchLevel": "none",
+         "matchedWords": []
+        },
+        "vertical_name": {
+         "value": "Media",
+         "matchLevel": "none",
+         "matchedWords": []
+        }
+       }
+      ],
+      "job_skills": [
+       {
+        "name": {
+         "value": "Social Media",
+         "matchLevel": "none",
+         "matchedWords": []
+        }
+       },
+       {
+        "name": {
+         "value": "Content Creation",
+         "matchLevel": "none",
+         "matchedWords": []
+        }
+       },
+       {
+        "name": {
+         "value": "Content Strategy",
+         "matchLevel": "none",
+         "matchedWords": []
+        }
+       }
+      ],
+      "job_type": {
+       "name": {
+        "value": "Contract",
+        "matchLevel": "none",
+        "matchedWords": []
+       }
+      },
+      "position": {
+       "name": {
+        "value": "Media & Journalism",
+        "matchLevel": "none",
+        "matchedWords": []
+       }
+      },
+      "salary_avg": {
+       "value": "0",
+       "matchLevel": "none",
+       "matchedWords": []
+      },
+      "salary_min": {
+       "value": "0",
+       "matchLevel": "none",
+       "matchedWords": []
+      },
+      "title": {
+       "value": "Content Creator",
+       "matchLevel": "none",
+       "matchedWords": []
+      }
+     }
+    },
+    {
+     "city": {
+      "country_id": "365832f3-641f-4f3a-b8c6-6932d1deb5fe",
+      "country_name": "Indonesia",
+      "id": "4bfed6fc-8ba2-48b5-b70b-c0050a3a9d41",
+      "name": "Jakarta",
+      "work_country_name": "Indonesia"
+     },
+     "company": {
+      "avatar": "https://cdn.techinasia.com/data/images/MrhfRolYWPsj8e3xGRwZaLy6ughOwH5WekZAW2Lz.png",
+      "entity_id": "5f86bf6f-4d1a-4893-bc68-8207bba7b453",
+      "entity_slug": "deliveree-on-demand-logistics-southeast-asia",
+      "entity_locations": [
+       {
+        "city_id": "",
+        "city_name": null,
+        "country_id": "365832f3-641f-4f3a-b8c6-6932d1deb5fe",
+        "country_name": "Indonesia",
+        "id": "260678ed-2b36-4566-9744-98545acfd3bb",
+        "type": "hq"
+       }
+      ],
+      "id": "0576c940-ef68-4525-af5c-2ba3642b08bd",
+      "name": "Deliveree On-Demand Logistics (Southeast Asia)",
+      "employee_count": "201 - 500",
+      "employee_min_count": 201,
+      "employee_max_count": 500,
+      "employee_rating": null
+     },
+     "currency": {
+      "currency_code": "IDR",
+      "currency_symbol": "Rp",
+      "id": "4886deb5-ba2b-4234-b7a2-f0776e1c9eb0",
+      "name": "Indonesian Rupiahs"
+     },
+     "description": "<p><em>If you just click apply, you will not receive a response. You must follow the instructions below under 'how to apply' for our team to review and respond to your application. Complete and qualified applications receive a response within 24 hours.</em></p>\n<p><strong>Opportunity Summary</strong></p>\n<p><br></p>\n<ul>\n  <li>Position: Fresh Graduate Management Trainee</li>\n  <li>Department: Group AI SEO Department</li>\n  <li>Location: Jakarta</li>\n</ul>\n<p>Our cutting-edge SEO Department has openings for fresh graduate management trainees who wish to focus their experiences on learning and implementing the most modern SEO methods in the ever-evolving AI powered world of search. You will learn and implement a wide range of projects including developing topical maps and creating and syndicating content while also applying technical methods and tools to add efficiency to workflows and optimize SEO results. You will work in a cross-cultural team including team members from Indonesia, Philippines, Thailand and Vietnam to cover SEO for all three of Deliveree's operating markets: Indonesia, Philippines, and Thailand.</p>\n<p>If this description excites you, please read our qualification requirements below and then follow the instructions carefully under <strong>HOW TO APPLY</strong>.</p>\n<p><strong>General Qualifications</strong></p>\n<p><br></p>\n<ul>\n  <li>Undergraduate degree, GPA 3.0 or higher</li>\n  <li>Education in engineering / science / linguistics preferred</li>\n  <li>Excellent English &amp; Bahasa writing &amp; reading</li>\n</ul>\n<p><strong>Key Competencies</strong></p>\n<p><br></p>\n<ul>\n  <li>Strong analytical, creative abilities (our work is 70% analytical and 30% creative)</li>\n  <li>High proficiency in English &amp; Bahasa long-form writing</li>\n  <li>High data literacy and comfort working with Excel/Google Sheets.</li>\n  <li>Strong interest in AI and how it is reshaping search throughout the internet.</li>\n  <li>Willingness to work very hard to develop your career</li>\n</ul>\n<p><strong>How To Apply</strong></p>\n<p>Submit the below items via email to christine@deliveree.com - If you submit all the required materials and your qualifications fit our search, you will hear back from us within 24 hours.</p>\n<p><br></p>\n<ul>\n  <li>Brief cover email</li>\n  <li>PDF resume</li>\n  <li>Completed pre-interview form</li>\n  <li>University grades or transcript</li>\n</ul>\n<p>Download Pre-Interview Form: https://dlvr.ee/YoungProfessionals</p>\n<p><strong>DELIVEREE NEWS</strong> </p>\n<p><br></p>\n<ul>\n  <li><a href=\"https://techcrunch.com/2022/06/26/deliveree-is-smoothing-southeast-asias-bumpy-logistics-landscape/\"><u>https://techcrunch.com/2022/06/26/deliveree-is-smoothing-southeast-asias-bumpy-logistics-landscape/</u></a> </li>\n  <li><a href=\"https://money.kompas.com/read/2022/06/27/103000726/deliveree-dapat-pendanaan-seri-c-senilai-70-juta-dollar-as-untuk-perkuat?page=all#page2\"><u>https://money.kompas.com/read/2022/06/27/103000726/deliveree-dapat-pendanaan-seri-c-senilai-70-juta-dollar-as-untuk-perkuat?page=all#page2</u></a> </li>\n  <li><a href=\"https://id.techinasia.com/deliveree-pendanaan-seri-c\"><u>https://id.techinasia.com/deliveree-pendanaan-seri-c</u></a> </li>\n  <li><a href=\"https://www.republika.co.id/berita/re4gns457/deliveree-raih-pendanaan-seri-c-senilai-rp-1-02-triliun\"><u>https://www.republika.co.id/berita/re4gns457/deliveree-raih-pendanaan-seri-c-senilai-rp-1-02-triliun</u></a> </li>\n  <li><a href=\"https://www.beritasatu.com/ekonomi/944497/wow-deliveree-raih-pendanaan-seri-c-senilai-us-70-juta\"><u>https://www.beritasatu.com/ekonomi/944497/wow-deliveree-raih-pendanaan-seri-c-senilai-us-70-juta</u></a> </li>\n</ul>\n<p><strong>DELIVEREE LINKS</strong> </p>\n<p><br></p>\n<ul>\n  <li><a href=\"https://www.deliveree.com/careers\"><u>https://www.deliveree.com/careers</u></a></li>\n  <li><a href=\"https://www.deliveree.com/logistics-investment-summary/\"><u>https://www.deliveree.com/logistics-investment-summary/</u></a> </li>\n  <li><a href=\"https://www.linkedin.com/company/deliveree-on-demand-logistics-southeast-asia/\"><u>https://www.linkedin.com/company/deliveree-on-demand-logistics-southeast-asia/</u></a> </li>\n  <li><a href=\"https://www.crunchbase.com/organization/deliveree\"><u>https://www.crunchbase.com/organization/deliveree</u></a> </li>\n</ul>\n<p><strong>DELIVEREE OFFICE TOUR</strong> <br>\n <a href=\"https://www.youtube.com/watch?v=3Z0FSCPm0gQ\"><u>https://www.youtube.com/watch?v=3Z0FSCPm0gQ</u></a> <br>\n </p>\n<p><strong>IMPORTANT</strong>: We will review and respond to all applicants who meet the qualifications and follow the “How to Apply” instructions. Unfortunately, we can’t review applications that are incomplete or don’t comply with these instructions.</p>\n<p><br></p>",
+     "experience": "0-1",
+     "experience_max": 1,
+     "experience_min": 0,
+     "expires_at": "2027-02-22 07:37:16",
+     "external_link": "",
+     "has_equity": 0,
+     "id": "5e14b02c-ab9c-402d-ba6e-280cad58f666",
+     "industries": [
+      {
+       "id": "7fea165a-40cd-4513-93ff-e38afc256a41",
+       "name": "Logistics",
+       "slug": "logistics-2",
+       "vertical_name": "Logistics & transportation"
+      }
+     ],
+     "is_boosted": true,
+     "is_remote": 0,
+     "is_salary_visible": 1,
+     "job_skills": [
+      {
+       "id": "0bb65880-73ef-4f35-859e-57327f8988f0",
+       "name": "Marketing Strategy"
+      },
+      {
+       "id": "87c6b2bf-f4cc-436c-b2e1-7328b1050e9b",
+       "name": "Digital Marketing"
+      },
+      {
+       "id": "9f0e8ff3-6495-4722-a46b-138b085aaf45",
+       "name": "Creative Writing"
+      },
+      {
+       "id": "c0d0f777-d52e-4769-a879-b970631915d7",
+       "name": "Analytical Skills"
+      },
+      {
+       "id": "f8805ec0-cf09-4ca8-9fff-7773188d2426",
+       "name": "SEO"
+      }
+     ],
+     "job_type": {
+      "id": "5124b71a-19ad-42ee-8779-de3433bf7f88",
+      "name": "Full-time"
+     },
+     "position": {
+      "id": "8ba29919-9179-4981-8570-ab185d14f915",
+      "name": "Marketing & PR"
+     },
+     "published_at": "2026-12-24 07:37:16",
+     "salary_avg": 6500000,
+     "salary_max": 7000000,
+     "salary_min": 6000000,
+     "starts_featuring_at": null,
+     "taxonomies": [],
+     "title": "Digital Marketing Associate (for Fresh Graduates)",
+     "tz_offset_max": null,
+     "tz_offset_min": null,
+     "vacancy_count": 1,
+     "work_arrangement": "on-site",
+     "objectID": "5e14b02c-ab9c-402d-ba6e-280cad58f666",
+     "_highlightResult": {
+      "city": {
+       "name": {
+        "value": "Jakarta",
+        "matchLevel": "none",
+        "matchedWords": []
+       },
+       "work_country_name": {
+        "value": "Indonesia",
+        "matchLevel": "none",
+        "matchedWords": []
+       }
+      },
+      "company": {
+       "name": {
+        "value": "Deliveree On-Demand Logistics (Southeast Asia)",
+        "matchLevel": "none",
+        "matchedWords": []
+       }
+      },
+      "industries": [
+       {
+        "name": {
+         "value": "Logistics",
+         "matchLevel": "none",
+         "matchedWords": []
+        },
+        "vertical_name": {
+         "value": "Logistics & transportation",
+         "matchLevel": "none",
+         "matchedWords": []
+        }
+       }
+      ],
+      "job_skills": [
+       {
+        "name": {
+         "value": "Marketing Strategy",
+         "matchLevel": "none",
+         "matchedWords": []
+        }
+       },
+       {
+        "name": {
+         "value": "Digital Marketing",
+         "matchLevel": "none",
+         "matchedWords": []
+        }
+       },
+       {
+        "name": {
+         "value": "Creative Writing",
+         "matchLevel": "none",
+         "matchedWords": []
+        }
+       },
+       {
+        "name": {
+         "value": "Analytical Skills",
+         "matchLevel": "none",
+         "matchedWords": []
+        }
+       },
+       {
+        "name": {
+         "value": "SEO",
+         "matchLevel": "none",
+         "matchedWords": []
+        }
+       }
+      ],
+      "job_type": {
+       "name": {
+        "value": "Full-time",
+        "matchLevel": "none",
+        "matchedWords": []
+       }
+      },
+      "position": {
+       "name": {
+        "value": "Marketing & PR",
+        "matchLevel": "none",
+        "matchedWords": []
+       }
+      },
+      "salary_avg": {
+       "value": "6500000",
+       "matchLevel": "none",
+       "matchedWords": []
+      },
+      "salary_min": {
+       "value": "6000000",
+       "matchLevel": "none",
+       "matchedWords": []
+      },
+      "title": {
+       "value": "Digital Marketing Associate (for Fresh Graduates)",
+       "matchLevel": "none",
+       "matchedWords": []
+      }
+     }
+    },
+    {
+     "city": {
+      "country_id": "365832f3-641f-4f3a-b8c6-6932d1deb5fe",
+      "country_name": "Indonesia",
+      "id": "4bfed6fc-8ba2-48b5-b70b-c0050a3a9d41",
+      "name": "Jakarta",
+      "work_country_name": "Indonesia"
+     },
+     "company": {
+      "avatar": "https://cdn.techinasia.com/data/images/KvjNCFcHDHZjXBlUxmRwqZUiau8r5zWF3JQ4jkmQ.png",
+      "entity_id": "657b6684-9e5f-48b6-916f-534f5712274d",
+      "entity_slug": "sigmatech-1",
+      "entity_locations": [
+       {
+        "city_id": "",
+        "city_name": null,
+        "country_id": "365832f3-641f-4f3a-b8c6-6932d1deb5fe",
+        "country_name": "Indonesia",
+        "id": "246b30f9-142a-48c6-af46-7bac844f1981",
+        "type": "hq"
+       }
+      ],
+      "id": "ec8e1a4c-3fdb-4f72-913b-ec2e8f9961e3",
+      "name": "SIGMATECH",
+      "employee_count": "201 - 500",
+      "employee_min_count": 201,
+      "employee_max_count": 500,
+      "employee_rating": null
+     },
+     "currency": {
+      "currency_code": "IDR",
+      "currency_symbol": "Rp",
+      "id": "4886deb5-ba2b-4234-b7a2-f0776e1c9eb0",
+      "name": "Indonesian Rupiahs"
+     },
+     "description": "<p><strong>Requirements:</strong></p>\n<p>• Bachelor's degree (S1) in Information Technology, Computer Science, or a related field.</p>\n<p>• 1–2 years of experience in IT Security, Network Engineering, or System Administration.</p>\n<p>• Basic understanding of networking, Linux/Windows operating systems, and fundamental security concepts, including the CIA Triad and OWASP Top 10.</p>\n<p>• Detail-oriented, well-organized, and capable of maintaining accurate technical documentation.</p>\n<p>• Willing to work on-call or in shifts based on the bank's operational requirements, including weekends and public holidays.</p>\n<p><strong>Job Responsibilities:</strong></p>\n<p>• Perform routine operations, monitoring, and health checks of network security devices.</p>\n<p>• Conduct vulnerability scans and monitor vulnerability remediation and patching progress.</p>\n<p>• Onboard and integrate log sources into the Security Information and Event Management (SIEM) system.</p>\n<p>• Handle access requests and firewall rule changes in accordance with established security procedures and approval processes.</p>\n<p>• Assist the Security Operations Center (SOC) team in investigating and handling escalated security incidents.</p>\n<p>• Maintain and update security-related documentation, Standard Operating Procedures (SOPs), and security asset inventories.</p>",
+     "experience": "1-3",
+     "experience_max": 3,
+     "experience_min": 1,
+     "expires_at": "2027-02-22 04:20:29",
+     "external_link": "",
+     "has_equity": 0,
+     "id": "c712b039-05ef-4875-b652-68c23fabda06",
+     "industries": [
+      {
+       "id": "36819ad7-e4b4-4ca8-bf63-2fa9f72e2c90",
+       "name": "Clean Technology IT",
+       "slug": "clean-technology-it",
+       "vertical_name": "Clean tech"
+      }
+     ],
+     "is_boosted": true,
+     "is_remote": 0,
+     "is_salary_visible": 1,
+     "job_skills": [
+      {
+       "id": "06b5a50e-fd1c-4146-a430-15212bbd4b3f",
+       "name": "Windows 7"
+      },
+      {
+       "id": "3507d0cd-2b31-414b-9880-bf562cd5df62",
+       "name": "Information Security"
+      },
+      {
+       "id": "41b86e3f-627e-4059-84d7-b2063298845d",
+       "name": "Windows XP"
+      },
+      {
+       "id": "54c00772-e86f-480a-9a46-0fb919129851",
+       "name": "Operating Systems"
+      },
+      {
+       "id": "7f3169a6-2926-4c19-9876-9860e329d43e",
+       "name": "Linux"
+      },
+      {
+       "id": "8a072e94-5c33-45b0-96dc-2ac786031b6a",
+       "name": "Security"
+      },
+      {
+       "id": "924432b2-5859-459a-a0c2-6da2d685736f",
+       "name": "Microsoft Windows"
+      },
+      {
+       "id": "ea786a99-729c-4899-b72a-b9cc9f08de93",
+       "name": "Network Security"
+      }
+     ],
+     "job_type": {
+      "id": "c083592d-7d77-476f-8682-f62007c93851",
+      "name": "Contract"
+     },
+     "position": {
+      "id": "2c0d32e5-c456-4d19-abb9-3ddca9032d85",
+      "name": "IT Engineer"
+     },
+     "published_at": "2026-12-24 04:20:29",
+     "salary_avg": 6750000,
+     "salary_max": 7000000,
+     "salary_min": 6500000,
+     "starts_featuring_at": null,
+     "taxonomies": [],
+     "title": "Network Security Engineer (Junior) - Banking Industry",
+     "tz_offset_max": null,
+     "tz_offset_min": null,
+     "vacancy_count": 1,
+     "work_arrangement": "on-site",
+     "objectID": "c712b039-05ef-4875-b652-68c23fabda06",
+     "_highlightResult": {
+      "city": {
+       "name": {
+        "value": "Jakarta",
+        "matchLevel": "none",
+        "matchedWords": []
+       },
+       "work_country_name": {
+        "value": "Indonesia",
+        "matchLevel": "none",
+        "matchedWords": []
+       }
+      },
+      "company": {
+       "name": {
+        "value": "SIGMATECH",
+        "matchLevel": "none",
+        "matchedWords": []
+       }
+      },
+      "industries": [
+       {
+        "name": {
+         "value": "Clean Technology IT",
+         "matchLevel": "none",
+         "matchedWords": []
+        },
+        "vertical_name": {
+         "value": "Clean tech",
+         "matchLevel": "none",
+         "matchedWords": []
+        }
+       }
+      ],
+      "job_skills": [
+       {
+        "name": {
+         "value": "Windows 7",
+         "matchLevel": "none",
+         "matchedWords": []
+        }
+       },
+       {
+        "name": {
+         "value": "Information Security",
+         "matchLevel": "none",
+         "matchedWords": []
+        }
+       },
+       {
+        "name": {
+         "value": "Windows XP",
+         "matchLevel": "none",
+         "matchedWords": []
+        }
+       },
+       {
+        "name": {
+         "value": "Operating Systems",
+         "matchLevel": "none",
+         "matchedWords": []
+        }
+       },
+       {
+        "name": {
+         "value": "Linux",
+         "matchLevel": "none",
+         "matchedWords": []
+        }
+       },
+       {
+        "name": {
+         "value": "Security",
+         "matchLevel": "none",
+         "matchedWords": []
+        }
+       },
+       {
+        "name": {
+         "value": "Microsoft Windows",
+         "matchLevel": "none",
+         "matchedWords": []
+        }
+       },
+       {
+        "name": {
+         "value": "Network Security",
+         "matchLevel": "none",
+         "matchedWords": []
+        }
+       }
+      ],
+      "job_type": {
+       "name": {
+        "value": "Contract",
+        "matchLevel": "none",
+        "matchedWords": []
+       }
+      },
+      "position": {
+       "name": {
+        "value": "IT Engineer",
+        "matchLevel": "none",
+        "matchedWords": []
+       }
+      },
+      "salary_avg": {
+       "value": "6750000",
+       "matchLevel": "none",
+       "matchedWords": []
+      },
+      "salary_min": {
+       "value": "6500000",
+       "matchLevel": "none",
+       "matchedWords": []
+      },
+      "title": {
+       "value": "Network Security Engineer (Junior) - Banking Industry",
+       "matchLevel": "none",
+       "matchedWords": []
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

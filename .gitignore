@@ -1,0 +1,30 @@
+node_modules/
+.output/
+.wxt/
+*.log
+.DS_Store
+
+# Editor / IDE (berisi path lokal mesin dan session id — jangan ikut di-push)
+.idea/
+.vscode/
+
+# --- Data pribadi (jangan pernah di-commit) ---
+# Berisi CV, preferensi, hasil lamaran, dan hasil scan milik pemakai.
+# Catatan: data/ats-companies/ SENGAJA TIDAK diabaikan — itu daftar URL ATS
+# publik yang memang dibagikan ke semua pengguna (lihat README).
+cv.md
+config/profile.yml
+modes/_profile.md
+modes/_custom.md
+modes/_brief.md
+voice-dna.md
+documents/
+reports/
+output/
+jds/
+interview-prep/
+portal-scans/
+batch/tracker-additions/
+data/
+!data/ats-companies/
+!data/ats-companies/**

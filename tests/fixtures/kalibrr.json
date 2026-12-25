@@ -1,0 +1,67 @@
+{
+ "correction_text_search": "",
+ "count": 96,
+ "from_alternative": false,
+ "from_correction": false,
+ "jobs": [
+  {
+   "activation_date": "2026-12-23T10:21:17.144932+00:00",
+   "application_end_date": "2027-02-20T17:00:00+00:00",
+   "apply_redirect_url": null,
+   "base_salary": null,
+   "bookmarked": false,
+   "company": {
+    "code": "focusfolusiinfotamapt",
+    "id": 30718,
+    "logo": "https://rec-data.kalibrr.com/www.kalibrr.com/logos/Q5V4BY6GKXLF5T9FQ6W7KVG4XYFRQRC2FVZ3CWPK-671ee91d.jpg",
+    "logo_160x90": "https://rec-data.kalibrr.com/www.kalibrr.com/logos/MWU8H9GRX6N58X742L4SPRBZG4DTGF8YU6UWTZBB-671ee920.png",
+    "logo_small": "https://rec-data.kalibrr.com/www.kalibrr.com/logos/K46V4ZH5EKMJ8CR8NZ3NPBM6NPNX4L5Y45QJMR2Q-671ee91e.png",
+    "name": "PT Focus Solusi Infotama",
+    "recruiter_last_active": "2026-12-23T10:21:20.599330+00:00",
+    "verified_business": true,
+    "visible": true
+   },
+   "company_info": {
+    "code": "focusfolusiinfotamapt",
+    "hidden": false,
+    "logo": "https://rec-data.kalibrr.com/www.kalibrr.com/logos/Q5V4BY6GKXLF5T9FQ6W7KVG4XYFRQRC2FVZ3CWPK-671ee91d.jpg",
+    "logo_160x90": "https://rec-data.kalibrr.com/www.kalibrr.com/logos/MWU8H9GRX6N58X742L4SPRBZG4DTGF8YU6UWTZBB-671ee920.png",
+    "logo_small": "https://rec-data.kalibrr.com/www.kalibrr.com/logos/K46V4ZH5EKMJ8CR8NZ3NPBM6NPNX4L5Y45QJMR2Q-671ee91e.png",
+    "name": "PT Focus Solusi Infotama"
+   },
+   "company_name": "PT Focus Solusi Infotama",
+   "description": "<ul>\n\t<li>Merancang, mengimplementasikan, dan mengonfigurasi jaringan LAN, WAN, WLAN, dan VPN.</li>\n\t<li>Memantau performa jaringan serta menangani gangguan secara cepat.</li>\n\t<li>Mengelola router, switch, firewall, dan access point.</li>\n\t<li>Menjaga keamanan jaringan, termasuk pembaruan firmware dan pengaturan hak akses.</li>\n\t<li>Menyusun dokumentasi topologi, konfigurasi, dan laporan insiden.</li>\n</ul>",
+   "distance_from_user": null,
+   "es_recruiter_last_seen": "2026-12-23T10:21:20.599330+00:00",
+   "function": "IT and Software",
+   "google_location": {
+    "address_components": {
+     "address_line_1": "8, RT08/RW17, Jalan Pangeran Tubagus Angke, Pejagalan Kel., Penjaringan",
+     "city": "North Jakarta",
+     "country": "Indonesia",
+     "region": "DKI Jakarta"
+    }
+   },
+   "id": 277217,
+   "is_hybrid": false,
+   "is_open_to_fresh_grads": false,
+   "is_work_from_home": false,
+   "maximum_salary": null,
+   "name": "Network Engineer",
+   "perks": {
+    "other": null,
+    "types": []
+   },
+   "photo_urls": [],
+   "response_rate": 0,
+   "salary_currency": null,
+   "salary_interval": null,
+   "salary_shown": true,
+   "slug": "network-engineer",
+   "tenure": "Full time",
+   "visibility": "public",
+   "work_experience": 300
+  }
+ ],
+ "search_text": "engineer"
+}
