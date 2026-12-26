@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { sourceLabel } from '../../../src/core/source-labels';
 import type { JobRecord, Verdict } from '../../../src/db/db';
 
 interface Props {
@@ -53,7 +54,7 @@ export default function JobCard({ job, stale, triaging, triageDisabled, onTriage
             {job.location ? ` · ${job.location}` : ''}
           </p>
           <p className="mt-0.5 text-[11px] text-slate-400">
-            {job.source}
+            {sourceLabel(job.source)}
             {job.postedAt ? ` · ${formatDate(job.postedAt)}` : ''}
             {job.applied ? ' · Dilamar' : ''}
             {job.dismissed ? ' · Disembunyikan' : ''}

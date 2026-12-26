@@ -1,8 +1,14 @@
+import { isGoogleSearchUrl } from '../src/core/google-url';
 import { isJobStreetUrl } from '../src/core/jobstreet-url';
 
 const APP_PAGE = 'app.html';
 const APP_TAB_ID_KEY = 'careerops.appTabId';
 const SIDEPANEL_PAGE = 'sidepanel.html';
+
+/** Side Panel tersedia di tab JobStreet dan halaman hasil Google Search. */
+function supportsSidePanel(url?: string): boolean {
+  return isJobStreetUrl(url) || isGoogleSearchUrl(url);
+}
 
 async function openOrFocusApp(): Promise<void> {
   const appUrl = chrome.runtime.getURL(APP_PAGE);
@@ -27,15 +33,15 @@ async function openOrFocusApp(): Promise<void> {
 }
 
 /**
- * Side Panel hanya tersedia di tab JobStreet. `setOptions` dipakai (bukan
- * `setPanelBehavior`) supaya side panel per-tab bisa dimatikan.
+ * Side Panel hanya tersedia di tab JobStreet dan Google Search. `setOptions`
+ * dipakai (bukan `setPanelBehavior`) supaya side panel per-tab bisa dimatikan.
  */
 async function syncSidePanelAvailability(tabId: number, url?: string): Promise<void> {
   try {
     await chrome.sidePanel.setOptions({
       tabId,
       path: SIDEPANEL_PAGE,
-      enabled: isJobStreetUrl(url),
+      enabled: supportsSidePanel(url),
     });
   } catch {
     // tab sudah hilang / side panel tidak didukung — abaikan
@@ -50,7 +56,7 @@ export default defineBackground(() => {
     .catch(() => {});
 
   chrome.action.onClicked.addListener((tab) => {
-    if (tab?.id != null && isJobStreetUrl(tab.url)) {
+    if (tab?.id != null && supportsSidePanel(tab.url)) {
       // USER GESTURE MV3: chrome.sidePanel.open() harus dipanggil tanpa `await`
       // apa pun sebelumnya, atau gesture-nya hilang dan open() ditolak.
       chrome.sidePanel.open({ tabId: tab.id }).catch(() => {

@@ -1,5 +1,8 @@
 import Dexie, { type Collection, type Table } from 'dexie';
-import type { ScrapedJob } from '../scrapers/types';
+import type { ScrapedJob, SourceId } from '../scrapers/types';
+
+/** Filter platform di UI: `'all'` berarti semua sumber. */
+export type SourceFilter = SourceId | 'all';
 
 export type JobFilter =
     | 'all'
@@ -198,6 +201,12 @@ export interface ListJobsPageOptions {
   search?: string;
   offset?: number;
   limit?: number;
+  /** Filter platform (sumber); `'all'`/kosong = semua platform. */
+  source?: SourceFilter;
+}
+
+function matchesSource(job: JobRecord, source?: SourceFilter): boolean {
+  return !source || source === 'all' || job.source === source;
 }
 
 /**
@@ -212,7 +221,9 @@ export async function listJobsPage(
 ): Promise<{ rows: JobRecord[]; total: number }> {
   const hash = opts.briefHash ?? '';
   const query = (opts.search ?? '').trim().toLowerCase();
-  let coll = orderedCollection().filter((j) => matchesFilter(j, filter, hash));
+  let coll = orderedCollection().filter(
+    (j) => matchesFilter(j, filter, hash) && matchesSource(j, opts.source),
+  );
   if (query) coll = coll.filter((j) => matchesSearch(j, query));
   const total = await coll.count();
   const offset = Math.max(0, opts.offset ?? 0);
@@ -228,8 +239,10 @@ export type JobCounts = Record<JobFilter, number>;
  * Semua angka filter dalam satu sapuan kursor (tanpa memuat baris ke memori),
  * sehingga angka di dropdown selalu sepakat dengan daftar yang dirender.
  * `untriaged` ikut memakai gerbang preferensi, sama seperti `matchesFilter`.
+ * Bila `opts.source` diberikan, hitungan hanya mencakup platform tersebut
+ * (kecuali `dismissed` yang tetap total supaya job tersembunyi tetap bisa ditemukan).
  */
-export async function jobCounts(briefHash: string): Promise<JobCounts> {
+export async function jobCounts(briefHash: string, opts: { source?: SourceFilter } = {}): Promise<JobCounts> {
   const acc: JobCounts = {
     all: 0,
     PASS_PREFERENCES: 0,
@@ -241,11 +254,13 @@ export async function jobCounts(briefHash: string): Promise<JobCounts> {
     applied: 0,
     dismissed: 0,
   };
+  const source = opts.source;
   await db.jobs.toCollection().each((job) => {
     if (job.dismissed) {
-      acc.dismissed++;
+      if (matchesSource(job, source)) acc.dismissed++;
       return;
     }
+    if (!matchesSource(job, source)) return;
     acc.all++;
     if (job.passesPreferences === 1) {
       acc.PASS_PREFERENCES++;
@@ -269,17 +284,28 @@ export interface TriageQueue {
  * Dibaca lewat kursor sehingga tabel besar tidak dimuat seluruhnya ke memori;
  * yang disimpan hanya id, bukan record penuh.
  */
-export async function triageQueue(briefHash: string): Promise<TriageQueue> {
+export async function triageQueue(briefHash: string, source?: SourceFilter): Promise<TriageQueue> {
   const ids: string[] = [];
   let needsFetch = false;
   await orderedCollection()
     .filter((j) => matchesFilter(j, 'PASS_PREFERENCES', briefHash))
     .filter((j) => !j.triage || isTriageStale(j, briefHash))
+    .filter((j) => matchesSource(j, source))
     .each((job) => {
       ids.push(job.id);
       if (!job.description?.trim()) needsFetch = true;
     });
   return { ids, needsFetch };
+}
+
+/** Hitungan jumlah lowongan (tidak disembunyikan) per platform/sumber. */
+export async function sourceCounts(): Promise<Record<string, number>> {
+  const counts: Record<string, number> = {};
+  await db.jobs.toCollection().each((job) => {
+    if (job.dismissed) return;
+    counts[job.source] = (counts[job.source] ?? 0) + 1;
+  });
+  return counts;
 }
 
 // ---------------------------------------------------------------------------

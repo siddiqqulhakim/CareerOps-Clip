@@ -22,18 +22,17 @@ IndexedDB via **Dexie 4** (`dexie`), PDF via `pdfjs-dist` 6 (`legacy/build`, wor
 npm install
 npx wxt prepare          # generate .wxt types (dibutuhkan tsc)
 npx tsc --noEmit         # harus bersih
-npx vitest run           # 24 file, 200 test (status terakhir)
-npm run build            # output .output/chrome-mv3/ (app.html, sidepanel.html, background.js, manifest.json)
+npx vitest run           # 33 file, 263 test (status terakhir)
+npm run build            # output .output/chrome-mv3/ (app.html, sidepanel.html, background.js, content-scripts/google.js, ats-companies/*.json, manifest.json)
 ```
 
 Load manual: `chrome://extensions` → Developer mode → Load unpacked → `.output\chrome-mv3`.
 Reload ekstensi tiap habis `npm run build`.
 
-**PENTING — status git:** branch `master` **belum punya commit** (`git log` gagal: "does not have any
-commits yet"). Semua hasil kerja ada di working tree (sebagian `A` di staged, sebagian `??` untracked).
-`upstream/` dan `AGENTS.md` dkk. sudah di-stage dari awal (salinan career-ops). User memilih
-**"Tanpa commit"** — jangan membuat git commit kecuali user meminta. Untuk pindah PC, salin
-folder proyek (kecuali `node_modules`, `.output`, `.wxt`).
+**PENTING — status git:** branch `master` sudah punya commit awal `a84d5cd initial`, tetapi perubahan
+sesi berikutnya tetap **belum di-commit** (user memilih **"Tanpa commit"** — jangan membuat git commit
+atau push kecuali user meminta). Untuk pindah PC, salin folder proyek (kecuali `node_modules`, `.output`,
+`.wxt`).
 
 ## 3. Aturan kerja dari user (WAJIB diikuti)
 
@@ -62,8 +61,12 @@ folder proyek (kecuali `node_modules`, `.output`, `.wxt`).
 | Output marker CV | `<<cv:start>>...<<cv:end>>`, `<<cv:error>>{reason}`, `<<cv:seed>>{json}`; fallback seluruh teks; parser di `src/core/cv-parser.ts` |
 | Penyimpanan | `chrome.storage.local`: `careerops.settings`, `careerops.preferences`, `careerops.cv` `{markdown, savedAt}`, `careerops.cv.bak`, `careerops.app.tab`, **`careerops.jobs.updatedAt`** (stempel waktu tulis job; Side Panel JobStreet menulisnya dan tab `app.html#/scan` memantaunya untuk refetch otomatis). `chrome.storage.session`: `careerops.appTabId`. Sinkron antar tab otomatis via `useStorageSync` (onChanged). **IndexedDB Dexie** nama DB `careerops-clip` **version(2)**: tabel `jobs` (`JobRecord`, PK `id` = `${source}:${jobId}`, unique `url`, indeks tambahan `sortAt`, `passesPreferences`, `prefsHash`) dan `scanRuns` (`ScanRun`, autoincrement `id`) di `src/db/db.ts` |
 | Filtering & pagination | Scan **menyimpan semua** hasil fetch (tidak ada pemotongan preferensi/cap di `runScan`). Penyaringan preferensi dihitung **sekali** jadi flag tersimpan `passesPreferences: 0\|1` + `prefsHash`. Dexie menerapkan `.filter()` **sebelum** `.offset()/.limit()/.count()`, jadi pagination + filter benar tanpa flag — flag hanya mempercepat `count()`. List dibaca via `listJobsPage()` (indeks `sortAt` menurun, satu halaman masuk memori), angka via `jobCounts()` (satu sapuan kursor, tanpa memuat baris), antrean via `triageQueue()` (hanya id). **IndexedDB tidak menerima boolean sebagai key indeks** (`DataError`) → flag wajib `0\|1` |
+| Filter platform | `SourceFilter = SourceId \| 'all'` (`src/db/db.ts`). `listJobsPage(filter, {source})`, `jobCounts(hash, {source})`, `triageQueue(hash, source)` memfilter `job.source`; `sourceCounts()` menghitung job non-dismissed per sumber. UI: dropdown "Semua platform (N)" di `FilterBar` (dengan angka per platform) + label platform di `JobCard`; label dari `sourceLabel()` di `src/core/source-labels.ts` (`google_dork` → "Google Dork"). "Triage semua" mengikuti platform terpilih. Filter platform dimulai `all` dan tidak disimpan ke storage |
 | Alur triage | **scan → filter preferensi → triage.** `PASS_PREFERENCES` murni "lolos preferensi" (angka dropdown = jumlah kartu). **`untriaged` ("Belum di-triage") juga digerbangi preferensi** — job di luar preferensi tidak pernah masuk daftar/antrean triage supaya kuota LLM tidak terbuang; job itu tetap tersimpan dan tetap terlihat di `Semua (sebelum filter)`. Karena itu `untriaged` = jumlah antrean "Triage semua" (field `queue` DIBUANG). "Triage semua" memproses seluruh DB yang lolos preferensi dan belum di-triage (bukan hanya halaman aktif), dengan konfirmasi bila > 50 karena tiap job = satu panggilan LLM. Tombol **Triage per kartu tetap aktif untuk job di luar preferensi** (keputusan user) — satu klik manual = satu panggilan atas pilihan user, sedangkan yang dijaga ketat adalah triage massal |
-| Side Panel JobStreet | `entrypoints/sidepanel/` (halaman `sidepanel.html`). Hanya tersedia di tab `https://*.jobstreet.com/*`; klik ikon ekstensi di tab JobStreet membuka side panel, di tab lain tetap membuka/memfokuskan `app.html`. Routing di `entrypoints/background.ts`; predikat `isJobStreetUrl()` di `src/core/jobstreet-url.ts` (murni, testable di env node) |
+| Side Panel JobStreet & Google Dork | `entrypoints/sidepanel/` (halaman `sidepanel.html`). Tersedia di tab `https://*.jobstreet.com/*` **dan** `https://www.google.com/search*`; klik ikon ekstensi di salah satunya membuka side panel, di tab lain membuka/memfokuskan `app.html`. Routing `supportsSidePanel(url)` di `entrypoints/background.ts` memakai predikat murni `isJobStreetUrl()` (`src/core/jobstreet-url.ts`) dan `isGoogleSearchUrl()` (`src/core/google-url.ts`). `sidepanel/App.tsx` memilih panel berdasarkan URL aktif: JobStreet → panel JobStreet, Google → `GoogleDorkPanel` |
+| Google Dork | `src/core/google-dork.ts` (`buildGoogleDorkQueries`, `buildGoogleSearchUrl`, `extractGoogleResultUrl`, `isAtsJobUrl`, `extractAtsResultUrl`). `buildGoogleSearchUrl` WAJIB `udm=14`, `filter=0`, `tbs` (qdr:d/w/m dari `scan.maxPostingAgeDays`), `start=(page-1)*10`, **tanpa `num=100`**. 4 preset: `ats-global`, `ats-apac`, `ashby-lever`, `greenhouse-workable`. Role = `titleFilterPositive` bila ada, fallback `targetRoles`; lokasi = `workArrangements`+`remoteScope`+`countriesOpen`, fallback `"remote" OR "worldwide" OR "APAC" OR "Indonesia"`. Content script `entrypoints/google.content.ts` (`matches: https://www.google.com/search*`) membalas `CAREEROPS_SCRAPE_GOOGLE` dengan `scrapeGoogleSearchPage()` (`src/scrapers/google_dork_scraper.ts`): container `#rso`→`#search`→`document`; anchor `a[href]` ber-`<h3>`; unwrap `/url?q=...`; whitelist host ATS; `company` = slug `detectAts()`; snippet `div[data-sncf]` atau teks blok tanpa h3; `nextPageUrl` dari `a#pnnext` atau `start+10`. Sumber `google_dork` ditambahkan ke `SourceId` + `TabSourceId` (bukan `ALL_SOURCES`). `src/core/google-tab-scan.ts` `scanOpenGoogleTab({pages?, onProgress?, signal?})` → menelusuri `pages` halaman otomatis (default 3, maks 10; `DEFAULT_GOOGLE_DORK_PAGES`/`MAX_GOOGLE_DORK_PAGES`) dengan **MENGKLIK tombol Next Google (`a#pnnext`) lewat content script** (`CAREEROPS_CLICK_GOOGLE_NEXT`, sama seperti user menekan Berikutnya), lalu `waitForNextPage` menunggu reload/SPA navigation selesai (`tabs.onUpdated` + poll `tabs.get` tiap 250 ms, tahan reload URL sama maupun URL berubah, timeout 15 dtk); fallback ke `chrome.tabs.update({url: nextPageUrl})` bila klik gagal/tombol tidak ditemukan; dedup `seen` antar halaman, retry singkat `sendMessage` (4x) untuk race content script setelah reload, pre-check `db.jobs.where('url').anyOf(...)` untuk `addedUrls`, berhenti bila `hasNextLink=false`/`blocked`/timeout/`aborted`; hasil `{found, added, updated, addedUrls, pagesScraped, stoppedReason, nextPageUrl, jobs}`. `scrapeGoogleSearchPage` punya `url`, `hasNextLink` (`#pnnext` ada, termasuk tanpa href), `blocked` (`isGoogleBlockedPage`: URL `/sorry`, `#captcha-form`/`form[action*=sorry]`/`iframe[src*=recaptcha]`, teks terlihat saja via walker yang MELEWATI `<script>/<style>`, regex `unusual traffic|sorry/index|our systems have detected` — **JANGAN** cocokkan kata "captcha" polos atau `body.textContent` karena JS inline Google memuat string itu → false positive di halaman normal). Side Panel: input **"Jumlah halaman"** (default 3, maks 10), tombol "Scrape Halaman Ini" → saat berjalan berubah jadi "Batal scan", progress "Memindai halaman N/M", ringkasan + alasan berhenti (`stoppedReasonText`), daftar hasil; hasil tidak di-reset saat tabUrl berubah selama `busyRef` (navigasi oleh scan sendiri). `ScanTab` juga punya section `GoogleDorkSection` ("Google Dork (Remote Global)") dengan tombol "Buka di Google" |
+| Lazy ATS picker | `src/core/ats-registry.ts` (`ATS_KINDS`, `atsAssetPath`, `loadAtsCompanies` lazy `fetch(getURL('ats-companies/<kind>.json'))` + cache, `filterAtsCompanies`, `mergeAtsSelection`, `removeAtsSelection`, `atsSelectionSizeBytes`). `wxt.config.ts` hook `build:publicAssets` menyalin 5 JSON dari `data/ats-companies/` ke output `ats-companies/` (`all.json` 1,9 MB TIDAK di-copy/TIDAK di-bundle). Komponen `entrypoints/app/settings/AtsCompanyPicker.tsx` di Pengaturan → Perusahaan ATS: dibuka lazy (data baru di-fetch saat "Buka picker"), filter jenis ATS, search debounce 150 ms, tampil maks 60 hasil (dari total 21.136), "Pilih hasil yang tampil", "Pilih hasil pencarian" (maks 200 per klik), "Pilih semua (dengan peringatan konfirmasi estimasi waktu + risiko HTTP 429)", "Hapus pilihan", peringatan ukuran `chrome.storage.local` (>1 MB warn, >5 MB ditolak). Tetap disimpan ke `prefs.scan.atsCompanies` |
+| Scan concurrency | `src/scrapers/index.ts` `runScan` memakai worker pool `SCAN_CONCURRENCY = 5` (sumber berjalan paralel, fetch paralel; **upsert dijalankan serial via `commitChain`** supaya tidak balapan di unique index `url` Dexie). Kunci `perSource` dipesan lebih dulu per sumber (label fallback bila id sama). Tetap memeriksa `signal?.aborted` di setiap langkah loop; tombol "Batal scan" existing mengabort `AbortController` |
 | Prompt Triage | `src/core/triage.ts` import `upstream/modes/triage.md?raw` + `ADAPTATION_DIRECTIVES` (JD sudah disediakan di user message, jangan fetch/Read file, jangan tulis file, reason Bahasa Indonesia, output 1 baris `TRIAGE:`) + `_brief.md` hasil `generateBrief(prefs)` dari `src/core/brief.ts`. Parser hanya ambil **baris terakhir** yang diawali `TRIAGE:`; regex `TRIAGE_LINE_RE`. `</job_description>` di-escape dari isi JD. Priority override → PASS kecuali verdict SKIP |
 | Triage output | `{verdict: PASS|MARGINAL|FAIL|SKIP, score 0-5|null, reason, rawLine, triagedAt, briefHash}`; threshold `max(3.0, prefs.triageThreshold ?? 3.5)`. Cache basi bila `briefHash` berubah (`isTriageStale`) |
 | Scoring (belum dibuat) | Lihat §9 Next task |
@@ -100,11 +103,18 @@ entrypoints/
                             tabs.onUpdated/tabs.onActivated -> sidePanel.setOptions({tabId,
                             path:'sidepanel.html', enabled: isJobStreetUrl(tab.url)}) supaya panel hanya
                             tersedia di tab JobStreet. tabs.onRemoved bersihkan key appTabId.
-  sidepanel/                Side Panel JobStreet (output sidepanel.html): index.html + main.tsx + App.tsx
-                            + style.css. Tombol "Scrape JobStreet" (menunggu klik, bukan auto-scrape),
-                            ringkasan mode/dataSource/found/added/updated, daftar hasil scrape SESI INI
-                            (badge Baru/Sudah ada + lolos/tidak lolos preferensi), tombol "Buka Dashboard"
-                            ke app.html#/scan, dan menulis 'careerops.jobs.updatedAt'.
+  sidepanel/                Side Panel (output sidepanel.html): index.html + main.tsx + App.tsx +
+                            GoogleDorkPanel.tsx + style.css. JobStreet: tombol "Scrape JobStreet", ringkasan
+                            mode/dataSource/found/added/updated, daftar hasil SESI INI (Baru/Sudah ada + lolos/
+                            tidak lolos preferensi), "Buka Dashboard" ke app.html#/scan, menulis
+                            'careerops.jobs.updatedAt'. Google Search: GoogleDorkPanel (preset query, "Buka di
+                            Tab Baru"/"Ganti Query", "Scrape Halaman Ini" + input "Jumlah halaman" (default 3,
+                            maks 10) → auto-scrape N halaman, "Batal scan", progress, ringkasan + alasan berhenti
+                            ditemukan/baru/diperbarui, daftar hasil, menulis 'careerops.jobs.updatedAt').
+  google.content.ts         Content script Google Search (matches https://www.google.com/search*), delegasi ke
+                            handleGoogleContentMessage (src/core/google-content-handler.ts): CAREEROPS_SCRAPE_GOOGLE,
+                            CAREEROPS_CLICK_GOOGLE_NEXT (klik a#pnnext), CAREEROPS_GET_GOOGLE_URL. Handler
+                            dipisah ke src/ supaya bisa dites di Vitest (defineContentScript tak bisa diimpor test).
   app/                      SATU halaman app.html (output), header sticky + 3 tab (keep-mounted via hidden):
     App.tsx                 NavContext, tab aktif di URL hash (#/cv, #/pengaturan, #/scan) + diingat di
                             chrome.storage.local 'careerops.app.tab'. Urutan tab: Preview CV, Pengaturan, Scan & Triage.
@@ -113,11 +123,12 @@ entrypoints/
     use-storage-sync.ts     hook chrome.storage.local.onChanged per key
     cv/                     CvTab.tsx (dulu sidepanel/App) + CvUploader/CvReview/CvSavedView
     settings/               SettingsTab.tsx (dulu options/App, layar max-w-xl) + PreferencesForm.tsx +
-                            SearchableMultiSelect.tsx (form preferensi, lihat tab Preview CV)
+                            SearchableMultiSelect.tsx + AtsCompanyPicker.tsx (lazy picker 21.136 ATS URL)
     scan/                   ScanTab.tsx (dulu dashboard/App, lebar penuh) + FilterBar/JobList/JobCard/
-                            ScanSummary/Pagination. ScanTab memakai listJobsPage + Pagination (50/halaman,
-                            opsi 25/50/100), jobCounts untuk angka dropdown, triageQueue untuk "Triage semua"
-                            (kuota = counts.untriaged), getJob(id) per item, dan memanggil
+                            ScanSummary/Pagination + GoogleDorkSection.tsx (section "Google Dork (Remote
+                            Global)" + tombol "Buka di Google"). ScanTab memakai listJobsPage + Pagination
+                            (50/halaman, opsi 25/50/100), jobCounts untuk angka dropdown, triageQueue untuk
+                            "Triage semua" (kuota = counts.untriaged), getJob(id) per item, dan memanggil
                             ensurePreferencesFresh saat prefs berubah; tidak lagi menyimpan seluruh tabel di
                             memori (allJobs HAPUS). Tombol "Scan Tab JobStreet" SUDAH DIHAPUS (pindah ke
                             Side Panel).
@@ -139,6 +150,14 @@ src/core/
   triage.ts triage-fetch.ts (fetchJdFromUrl: fetchText timeout 15s redirect:'error' -> htmlToText)
   cv-suggest.ts             buildSuggestPrompt/parseSuggestion/applySuggestion untuk tombol "Bantu isi dari cv.md"
                             (fullName, headline, targetRoles, titleFilterPositive, archetypes, proofPoints, hardDq, softRedFlags)
+  google-dork.ts            buildGoogleDorkQueries/buildGoogleSearchUrl/extractGoogleResultUrl/isAtsJobUrl/extractAtsResultUrl
+  google-url.ts             isGoogleSearchUrl(url) — murni, untuk routing side panel (dites env node)
+  google-tab-scan.ts        scanOpenGoogleTab({predicate, prefsHash, pages?, onProgress?, signal?}) -> summary
+                            (multi-page otomatis via klik #pnnext + fallback URL, tunggu reload/SPA, dedup,
+                            addedUrls, pagesScraped, stoppedReason)
+  ats-registry.ts           ATS_KINDS, atsAssetPath, loadAtsCompanies (lazy + cache), filterAtsCompanies,
+                            mergeAtsSelection, removeAtsSelection, atsSelectionSizeBytes
+  source-labels.ts          SOURCE_LABELS + sourceLabel(source) untuk label platform di UI
   scorer.ts tailor.ts map-client.ts   KOSONG (0 baris)
 src/scrapers/
   types.ts                  ScrapedJob {source,jobId,url,title,company,location,description?,postedAt?,
@@ -163,18 +182,22 @@ src/scrapers/
                             + SmartRecruiters (careers|jobs.smartrecruiters.com/<slug>, api.smartrecruiters.com/v1/companies/<slug>/postings);
                             parseGreenhouse/parseLever/parseAshby/parseWorkable/parseSmartRecruiters;
                             createAtsSource(kind,slug,name,apiUrl?) (SmartRecruiters paginates limit=100&offset; Workable widget API)
+  google_dork_scraper.ts    scrapeGoogleSearchPage(doc, currentUrl) -> {jobs, nextPageUrl, hasNextLink, blocked};
+                            buildNextPageUrl; isGoogleBlockedPage(doc, currentUrl)
+                            whitelist host ATS, deteksi remote sederhana dari title+snippet
   index.ts                  ALL_SOURCES, runScan(prefs, onProgress?, signal?) -> ScanRun; error per sumber dicatat
                             di perSource[key].error, sumber lain lanjut; perSource key base id atau `${id}:${label}`.
                             TIDAK ada pemotongan maxPostingsPerSource sebelum upsert (semua hasil fetch disimpan);
-                            upsertJobs dipanggil dengan {predicate: matchesScanPreferences(job, prefs), prefsHash}
-tests/                      24 file test (termasuk tests/scrapers/new-boards.test.ts + ats.test.ts Workable/SmartRecruiters
-                            + tests/app-tabs.test.ts) + tests/fixtures/ nyata untuk tiap provider (baru: nodesk.xml,
-                            jobspresso.xml, arbeitnow.json, 4dayweek.json, startupjobs.xml, hnsearch.json, workable.json,
-                            smartrecruiters.json)
+                            upsertJobs dipanggil dengan {predicate: matchesScanPreferences(job, prefs), prefsHash}.
+                            Koncurrency sumber = SCAN_CONCURRENCY (5) via worker pool; upsert diserialkan.
+tests/                      28 file test / 233 test (termasuk baru: tests/google-dork.test.ts, tests/google-url.test.ts,
+                            tests/scrapers/google-dork-scraper.test.ts (jsdom), tests/ats-registry.test.ts; plus test concurrency
+                            di tests/scrapers/run-scan.test.ts) + tests/fixtures/ nyata untuk tiap provider.
 data/ats-companies/         Daftar {name,url} dari registry employers/boards repo asli career-ops (retired di-skip):
                             greenhouse.json 6569, lever.json 2154, ashby.json 4037, workable.json 3191,
-                            smartrecruiters.json 5185, all.json 21136 (semua lolos detectAts). TIDAK di-bundle ke ekstensi;
-                            dipakai untuk ditempel manual ke Pengaturan -> Perusahaan ATS (format {name,url}).
+                            smartrecruiters.json 5185, all.json 21136 (semua lolos detectAts). 5 file per jenis di-copy
+                            sebagai public asset saat build (wxt.config.ts hook build:publicAssets) ke
+                            .output/chrome-mv3/ats-companies/; all.json tidak di-copy. Dimuat lazy oleh AtsCompanyPicker.
 tests/jobstreet-sidepanel-routing.test.ts   isJobStreetUrl(): positif id.jobstreet.com/jobstreet.com/www.,
                             negatif linkedin/kalibrr/notjobstreet/myjobstreet, chrome://, about:blank, undefined,
                             null, '', 'bukan url'
@@ -232,7 +255,8 @@ menurun), `jobCounts(briefHash) -> Record<JobFilter, number>` (tanpa field `queu
 - **Hacker News Who is Hiring** (`hackernews.ts`) — Algolia `search_by_date?tags=story,author_whoishiring` cari thread "Ask HN: Who is hiring?" -> `items/<id>` -> parse komentar (header pipe-delimited "Company | Role | Location | URL"; URL: field ke-4+ -> URL yang mirip job link (ATS host / /careers /jobs) -> permalink komentar). `created_at` -> postedAt; deleted/dead di-skip; company fallback "HN Hiring".
 - Semua provider baru **opt-in**: tampil di checkbox "Sumber aktif" Pengaturan, TETAPI tidak masuk `enabledSources` default (tetap 8: kalibrr, techinasia, remoteok, remotive, jobicy, himalayas, weworkremotely, workingnomads).
 - **ATS baru (per-company)**: Workable (widget API `apply.workable.com/api/v1/widget/accounts/<slug>?details=true`, fold multi-location sibling via shortlink, telecommuting -> Remote; employment_type) dan SmartRecruiters (`api.smartrecruiters.com/v1/companies/<slug>/postings?limit=100&offset=&status=PUBLIC`, URL publik `jobs.smartrecruiters.com/<slug>/<id>-<title-slug>`, workplaceType dari flags remote/hybrid, employmentType dari experienceLevel internship / typeOfEmployment). `detectAts` diperluas; form "Perusahaan ATS" label menyebut ke-5 ATS.
-- `host_permissions` ditambah: nodesk.co, jobspresso.co, www.arbeitnow.com, 4dayweek.io, startup.jobs, hn.algolia.com, apply.workable.com, api.smartrecruiters.com.
+- `host_permissions` ditambah: nodesk.co, jobspresso.co, www.arbeitnow.com, 4dayweek.io, startup.jobs, hn.algolia.com, apply.workable.com, api.smartrecruiters.com, **www.google.com**.
+- **Manifest build terbaru (2026-12-26)**: permissions `['storage','tabs','scripting','sidePanel']`, host_permissions termasuk `https://*.jobstreet.com/*` dan `https://www.google.com/*`, content_scripts `google` (`https://www.google.com/search*`) + `jobstreet`, side_panel default `sidepanel.html`.
 - Kandidat upstream lain yang MASIH belum diport (belum diminta): themuse & echojobs (upstream RETIRED — 403/429), builtin, generalist-world, remote-com, justjoin, nofluffjobs, landingjobs, getonbrd, thehub, mycareersfuture, glints (403), jobstreet (403), rippling/teamtailor/breezy/bamboohr/personio/jazzhr/dll.
 - Daftar ATS registry upstream (employers/boards): lihat `data/ats-companies/` (lihat §5).
 
@@ -298,6 +322,21 @@ menurun), `jobCounts(briefHash) -> Record<JobFilter, number>` (tanpa field `queu
 16. **`chrome.permissions.request` di dalam loop berpaginasi**: permintaan izin butuh user gesture, jadi di
     `handleTriageAll` izin diminta SEKALI di luar loop (dibantu flag `needsFetch` dari `triageQueue()`),
     bukan per job.
+17. **Jangan masukkan state yang di-`set` di dalam `useEffect` ke dependency array effect itu** bila
+    cleanup-nya membatalkan kerja async (`cancelled = true`). Contoh nyata: `AtsCompanyPicker` dengan deps
+    `[open, rows, loading]` → `setLoading(true)` memicu cleanup dan fetch dibatalkan → macet di "Memuat...".
+    Deps cukup input pemicu (`[open, rows, retryNonce]`); guard `if (!open || rows) return;` di dalam effect.
+18. **Google SERP: `document.body.textContent` ikut berisi `<script>`** dan JS inline Google memuat
+    string `captcha` / `/sorry/index`. Mencari kata itu di `body.textContent` membuat halaman hasil normal
+    dianggap CAPTCHA (gejala: "0 ditemukan ... diblokir" di halaman 1). Deteksi blokir harus memakai teks
+    terlihat (walker yang melewati SCRIPT/STYLE) + regex ketat ("unusual traffic" / "our systems have
+    detected") + selector form CAPTCHA. Jangan pernah cocokkan kata "captcha" polos.
+19. **Pagination Google harus lewat klik `a#pnnext`**, bukan ganti URL ber-`start=` diam-diam: tombol Next
+    memakai parameter/sesi yang bisa berbeda dari konstruksi URL kita. Setelah klik, tunggu reload:
+    tangani `loading`→`complete` dengan URL sama, URL berubah + `complete`, dan SPA (URL berubah tanpa
+    event) — `waitForNextPage` di `src/core/google-tab-scan.ts` melakukannya lewat `tabs.onUpdated` + poll
+    `tabs.get` 250 ms, dan `scrapeTabWithRetry` mengulang `sendMessage` beberapa kali karena content
+    script `document_idle` bisa telat terpasang setelah reload.
 
 ## 9. Status fitur & NEXT TASK (belum diimplementasikan)
 
@@ -338,6 +377,20 @@ Selesai:
   - Verifikasi terakhir: `npx tsc --noEmit` bersih, `npx vitest run` **24 file / 199 test lulus**, `npm run build` ok
     (menghasilkan app.html + sidepanel.html), manifest memuat `sidePanel` + `side_panel.default_path`.
     **Belum diuji manual di Chrome** (load unpacked + klik ikon di halaman JobStreet) — itu langkah user.
+- **Fitur Google Dork + Lazy ATS Picker (2026-12-26, selesai)**:
+  - `src/core/google-dork.ts` (generator 4 preset + URL `udm=14&filter=0&tbs&start`, tanpa `num=100`; unwrap `/url?q=`; whitelist host ATS), `src/core/google-url.ts` (`isGoogleSearchUrl`), `src/core/google-tab-scan.ts` (`scanOpenGoogleTab`), `src/scrapers/google_dork_scraper.ts` (`scrapeGoogleSearchPage`, `buildNextPageUrl`), `entrypoints/google.content.ts` (pesan `CAREEROPS_SCRAPE_GOOGLE`).
+  - Side Panel `GoogleDorkPanel.tsx` + routing di `sidepanel/App.tsx`; `ScanTab` dapat `GoogleDorkSection`. (Diubah 2026-12-26: tombol "Halaman Berikutnya" diganti input "Jumlah halaman" default 3, maks 10, auto-scrape berurutan dengan berhenti saat CAPTCHA/no-next/timeout/aborted.)
+  - `src/core/ats-registry.ts` + `AtsCompanyPicker.tsx` + hook `build:publicAssets` di `wxt.config.ts` (5 JSON di-copy ke output `ats-companies/`; `all.json` tidak). Picker lazy: data baru di-fetch saat dibuka, 60 item/render, "Pilih hasil pencarian" maks 200/klik, "Pilih semua" konfirmasi + peringatan 429, batas ukuran storage 5 MB.
+  - `runScan` concurrency 5 (worker pool), upsert diserialkan via `commitChain`, `AbortSignal` tetap dihormati.
+  - `SourceId`/`TabSourceId` mendapat `'google_dork'` (bukan `ALL_SOURCES`).
+  - **Bug fix (2026-12-26)**: `AtsCompanyPicker` stuck di "Memuat daftar perusahaan ATS..." — `useEffect` lazy-load memasukkan `loading` ke dependency array, sehingga `setLoading(true)` memicu cleanup (`cancelled = true`) yang membatalkan fetch yang baru mulai. Fix: deps hanya `[open, rows, retryNonce]` + tombol "Coba lagi". Test regresi `tests/ats-company-picker.test.ts` (jsdom, mount React, buka picker, pastikan daftar muncul; terverifikasi gagal di kode lama). Pelajaran: jangan taruh state yang di-set di dalam effect ke dependency array effect itu bila cleanup-nya membatalkan kerja async.
+  - Verifikasi: `npx wxt prepare` ok; `npx tsc --noEmit` bersih; `npx vitest run` **31 file / 244 test lulus**; `npm run build` ok (app.html, sidepanel.html, background.js, content-scripts/google.js + jobstreet.js, ats-companies/*.json). Belum diuji manual di Chrome.
+- **Filter platform di Scan & Triage (2026-12-26, selesai)**:
+  - DB: `SourceFilter`, `listJobsPage(.., { source })`, `jobCounts(hash, { source })`, `triageQueue(hash, source)`, `sourceCounts()` (`src/db/db.ts`).
+  - UI: dropdown platform di `FilterBar` ("Semua platform (N)" + tiap platform dengan jumlah), `ScanTab` state `source`/`sourceCount`, `JobCard` memakai `sourceLabel()`.
+  - Test: `tests/db-source-filter.test.ts` (6) + `tests/source-labels.test.ts` (2) → total **31 file / 244 test lulus**.
+- **Google Dork auto multi-page (2026-12-26)**: input "Jumlah halaman" (default 3, maks 10) menggantikan tombol "Halaman Berikutnya". `scanOpenGoogleTab` mengklik tombol Next (`a#pnnext`) lewat content script per halaman + menunggu reload/SPA selesai (fallback navigasi URL), dedup antar halaman, `hasNextLink`/`blocked` dari scraper, `stoppedReason` (`done|no-next|blocked|timeout|aborted`), progress callback, `AbortSignal` ("Batal scan"), retry `sendMessage`. Test baru: `tests/google-tab-scan.test.ts` (11) + `tests/google-content-handler.test.ts` (4) + tambahan di `tests/scrapers/google-dork-scraper.test.ts` → total **33 file / 263 test lulus**.
+- **Fix false-positive CAPTCHA Google (2026-12-26)**: `isGoogleBlockedPage` sebelumnya membaca `doc.body.textContent` (termasuk isi `<script>`) dan mencari `'captcha'`/`'/sorry/index'` → halaman hasil normal dinyatakan "diblokir" (0 ditemukan). Fix: walker teks yang melewati `SCRIPT/STYLE/NOSCRIPT/TEMPLATE`, regex ketat `unusual traffic|sorry/index|our systems have detected`, plus selector `#captcha-form`/`form[action*=sorry]`/`iframe[src*=recaptcha]`/URL `/sorry`. Pelajaran: jangan cari kata kunci dari teks yang menyertakan `<script>`, dan jangan cocokkan kata generik seperti "captcha" pada halaman Google.
 - **Keputusan yang dibuat sendiri oleh agent (bukan dari user), catat kalau mau diubah**:
   (a) baris lama saat upgrade Dexie dapat `passesPreferences = 1` supaya job tidak "hilang" dari daftar sebelum
   sapuan pertama; (b) `upsertJobs` menerima `predicate` (bukan objek preferensi) supaya `db.ts` tetap bebas dari

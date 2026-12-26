@@ -119,6 +119,49 @@ describe('runScan', () => {
     expect(run.totalAdded).toBe(1);
   });
 
+  it('limits ATS concurrency with a worker pool and still completes all sources', async () => {
+    let inFlight = 0;
+    let maxInFlight = 0;
+    const fetchMock = vi.fn().mockImplementation(async (url: string) => {
+      inFlight++;
+      maxInFlight = Math.max(maxInFlight, inFlight);
+      await new Promise((r) => setTimeout(r, 15));
+      inFlight--;
+      if (url.includes('greenhouse')) {
+        return new Response(JSON.stringify({ jobs: [] }), { status: 200 });
+      }
+      if (url.includes('lever')) return new Response(JSON.stringify([]), { status: 200 });
+      if (url.includes('ashbyhq')) return new Response(JSON.stringify({ jobs: [] }), { status: 200 });
+      if (url.includes('workable')) return new Response(JSON.stringify({ jobs: [] }), { status: 200 });
+      return new Response(JSON.stringify({ content: [] }), { status: 200 });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const urls = [
+      'https://job-boards.greenhouse.io/a1',
+      'https://jobs.lever.co/a2',
+      'https://jobs.ashbyhq.com/a3',
+      'https://apply.workable.com/a4',
+      'https://careers.smartrecruiters.com/a5',
+      'https://job-boards.greenhouse.io/a6',
+      'https://jobs.lever.co/a7',
+      'https://jobs.ashbyhq.com/a8',
+    ];
+    const p = prefs({
+      targetRoles: ['data analyst'],
+      scan: {
+        ...DEFAULT_PREFERENCES.scan,
+        enabledSources: [],
+        atsCompanies: urls.map((url, i) => ({ name: `Co${i}`, url })),
+      },
+    });
+    const run = await runScan(p);
+    expect(fetchMock).toHaveBeenCalledTimes(urls.length);
+    expect(maxInFlight).toBeLessThanOrEqual(5);
+    expect(maxInFlight).toBeGreaterThan(1);
+    expect(Object.values(run.perSource).every((s) => !s.error)).toBe(true);
+    expect(Object.keys(run.perSource)).toHaveLength(urls.length);
+  });
+
   it('reports an error entry for an invalid ATS URL', async () => {
     vi.stubGlobal('fetch', vi.fn());
     const p = prefs({

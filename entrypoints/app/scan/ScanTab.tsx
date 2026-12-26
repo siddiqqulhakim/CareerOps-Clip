@@ -15,15 +15,18 @@ import {
   markApplied,
   saveTriage,
   setTriageError,
+  sourceCounts,
   triageQueue,
   type JobCounts,
   type JobFilter,
   type JobRecord,
   type ScanRun,
+  type SourceFilter,
 } from '../../../src/db/db';
 import { matchesScanPreferences } from '../../../src/scrapers/filters';
 import { runScan, type ScanProgressEvent } from '../../../src/scrapers/index';
 import FilterBar from './FilterBar';
+import GoogleDorkSection from './GoogleDorkSection';
 import JobList from './JobList';
 import Pagination from './Pagination';
 import ScanSummary from './ScanSummary';
@@ -62,6 +65,8 @@ export default function ScanTab() {
   const [counts, setCounts] = useState<JobCounts>(EMPTY_COUNTS);
   const [lastRun, setLastRun] = useState<ScanRun | null>(null);
   const [filter, setFilter] = useState<JobFilter>('PASS_PREFERENCES');
+  const [source, setSource] = useState<SourceFilter>('all');
+  const [sourceCount, setSourceCount] = useState<Record<string, number>>({});
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
@@ -84,22 +89,25 @@ export default function ScanTab() {
       const activeFilter = override?.filter ?? filter;
       const activePage = override?.page ?? page;
       const h = prefs ? briefHash(prefs) : '';
-      const [pageResult, countResult, run] = await Promise.all([
+      const [pageResult, countResult, run, perSource] = await Promise.all([
         listJobsPage(activeFilter, {
           briefHash: h,
           search,
+          source,
           offset: (activePage - 1) * pageSize,
           limit: pageSize,
         }),
-        jobCounts(h),
+        jobCounts(h, { source }),
         getLastScanRun(),
+        sourceCounts(),
       ]);
       setJobs(pageResult.rows);
       setTotal(pageResult.total);
       setCounts(countResult);
       setLastRun(run);
+      setSourceCount(perSource);
     },
-    [prefs, filter, search, page, pageSize],
+    [prefs, filter, source, search, page, pageSize],
   );
 
   useEffect(() => {
@@ -144,6 +152,11 @@ export default function ScanTab() {
 
   function handleFilter(next: JobFilter) {
     setFilter(next);
+    setPage(1);
+  }
+
+  function handleSource(next: SourceFilter) {
+    setSource(next);
     setPage(1);
   }
 
@@ -245,7 +258,7 @@ export default function ScanTab() {
     if (!prefs || !settingsReady || !settings) return;
     // Alur: scan → filter preferensi → triage. Antrean hanya berisi lowongan
     // yang lolos preferensi dan belum di-triage.
-    const queue = await triageQueue(hash);
+    const queue = await triageQueue(hash, source);
     if (!queue.ids.length) return;
     if (queue.ids.length > TRIAGE_CONFIRM_THRESHOLD) {
       const proceed = window.confirm(
@@ -399,6 +412,7 @@ export default function ScanTab() {
 
       <div className="mb-3 flex flex-col gap-3">
         <ScanSummary run={lastRun} live={live} />
+        <GoogleDorkSection prefs={prefs} />
         <FilterBar
           filter={filter}
           counts={counts}
@@ -410,6 +424,9 @@ export default function ScanTab() {
           onTriageAll={() => void handleTriageAll()}
           onCancelTriage={handleCancelTriage}
           queueCount={counts.untriaged}
+          source={source}
+          sourceCounts={sourceCount}
+          onSource={handleSource}
         />
       </div>
 

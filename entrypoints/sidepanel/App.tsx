@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
 import { briefHash } from '../../src/core/brief';
+import { isGoogleSearchUrl } from '../../src/core/google-url';
 import { isJobStreetUrl } from '../../src/core/jobstreet-url';
 import { scanOpenJobStreetTab } from '../../src/core/jobstreet-tab-scan';
 import { getPreferences } from '../../src/core/preferences';
 import { matchesScanPreferences } from '../../src/scrapers/filters';
 import type { ScrapedJob } from '../../src/scrapers/types';
+import GoogleDorkPanel from './GoogleDorkPanel';
 
 /** Kunci yang dipantau tab app.html#/scan untuk refetch otomatis. */
 const JOBS_UPDATED_KEY = 'careerops.jobs.updatedAt';
@@ -78,6 +80,7 @@ function JobRow({ row }: { row: ResultRow }) {
 export default function App() {
   const [tabId, setTabId] = useState<number | null>(null);
   const [tabUrl, setTabUrl] = useState('');
+  const [googleTabId, setGoogleTabId] = useState<number | null>(null);
   const [rows, setRows] = useState<ResultRow[] | null>(null);
   const [notice, setNotice] = useState<Notice | null>(null);
   const [error, setError] = useState('');
@@ -89,9 +92,11 @@ export default function App() {
       const url = tab?.url ?? '';
       setTabUrl(url);
       setTabId(isJobStreetUrl(url) ? tab?.id ?? null : null);
+      setGoogleTabId(isGoogleSearchUrl(url) ? tab?.id ?? null : null);
     } catch {
       setTabUrl('');
       setTabId(null);
+      setGoogleTabId(null);
     }
   }, []);
 
@@ -166,6 +171,10 @@ export default function App() {
   }
 
   const modeLabel = tabUrl.includes('/job/') || tabUrl.includes('jobId=') ? 'detail lowongan' : 'pencarian';
+
+  if (isGoogleSearchUrl(tabUrl)) {
+    return <GoogleDorkPanel tabId={googleTabId} tabUrl={tabUrl} onOpenDashboard={openDashboard} />;
+  }
 
   return (
     <div className="flex min-h-screen flex-col gap-3 p-3">

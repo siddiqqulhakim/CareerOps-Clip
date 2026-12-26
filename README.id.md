@@ -34,6 +34,13 @@ board ATS milik perusahaan.
 - **Side Panel JobStreet** — buka halaman pencarian atau detail lowongan JobStreet, klik ikon
   ekstensi, lalu scrape halaman itu dengan satu tombol. Tanpa auto-scroll atau auto-paging agresif: yang
   dibaca hanya halaman yang Anda buka.
+- **Side Panel Google Dork** — hasilkan query Google berfokus ATS dari preferensi Anda, buka query di
+  tab baru (mode Web `udm=14`, `filter=0`, filter umur), lalu scrape halaman hasil Google dari Side
+  Panel. Hanya tautan ATS (Greenhouse, Lever, Ashby, Workable, SmartRecruiters) yang disimpan;
+  pagination manual agar tidak memicu CAPTCHA.
+- **Picker perusahaan ATS lazy** — cari 21.136 URL board ATS yang dibundel berdasarkan nama/URL dan
+  jenis ATS tanpa membundel data ke skrip aplikasi atau merender semua baris sekaligus. Pemilihan massal
+  dibatasi atau dikonfirmasi, dan scan ATS memakai concurrency 5 plus tombol Batal.
 - **Penyimpanan lokal** — pengaturan dan CV di `chrome.storage.local`, data lowongan di IndexedDB.
 
 ---
@@ -53,6 +60,8 @@ Bagian ini sengaja ditulis terbuka, karena daftar fitur saja akan melebih-lebihk
 | Daftar lowongan berpaginasi | 50/halaman (25/50/100) |
 | Triage LLM dengan verdict + alasan | `PASS` / `MARGINAL` / `FAIL` / `SKIP` |
 | Scrape JobStreet dari Side Panel | Membaca halaman yang Anda buka |
+| Generator Google Dork + scrape SERP | Whitelist khusus ATS, pagination manual |
+| Picker ATS lazy (21.136 URL) | Filter cari/jenis, pilih massal dibatasi |
 | Tandai sudah dilamar / sembunyikan lowongan | Pelacakan sederhana saja |
 
 **Belum tersedia**
@@ -76,12 +85,17 @@ Bagian ini sengaja ditulis terbuka, karena daftar fitur saja akan melebih-lebihk
 |---|---|
 | Kalibrr, Tech in Asia, RemoteOK, Remotive, Jobicy, Himalayas, WeWorkRemotely, WorkingNomads | NoDesk, Jobspresso, Arbeitnow, 4 Day Week, Startup Jobs, Hacker News "Who is hiring?" |
 
-**5 board ATS per perusahaan** (tambahkan URL perusahaan di Pengaturan → **"Perusahaan ATS"**):
-Greenhouse, Lever, Ashby, Workable, SmartRecruiters.
+**5 board ATS per perusahaan** (tambahkan URL perusahaan di Pengaturan → **"Perusahaan ATS"**, atau
+pakai picker lazy di sana): Greenhouse, Lever, Ashby, Workable, SmartRecruiters.
 
 **JobStreet** sengaja ditangani berbeda. API publiknya memblokir permintaan dari luar, jadi alih-alih
 memindai dari sisi server, ekstensi membaca halaman JobStreet yang **sudah Anda buka** lewat content
 script yang Anda picu dari Side Panel.
+
+**Google Dork** adalah sumber manual, halaman demi halaman. Ekstensi membangun query dari target role,
+cakupan remote/negara, dan umur posting Anda, membuka `google.com/search` dengan `udm=14`, `filter=0`,
+dan `tbs`, lalu Side Panel membaca halaman hasil yang terbuka untuk tautan ATS yang di-whitelist. Tidak
+ada auto-pagination atau auto-scroll, dan hasilnya disimpan di database lowongan yang sama.
 
 Repositori ini juga menyertakan `data/ats-companies/` — 21.136 URL board ATS yang dihimpun dari
 registry perusahaan publik, siap ditempel ke kolom "Perusahaan ATS". Data ini **sengaja** ikut
@@ -133,6 +147,17 @@ Lalu muat di Chrome:
 7. **JobStreet.** Buka halaman pencarian atau detail lowongan JobStreet, klik ikon ekstensi — yang
    terbuka adalah Side Panel, bukan tab — lalu klik **"Scrape JobStreet"**. Hasil sesi itu ditampilkan
    di panel, dan **"Buka Dashboard"** membawa Anda ke daftar lengkapnya.
+8. **Google Dork.** Di **"Scan & Triage"** pakai bagian **"Google Dork (Remote Global)"** untuk membuka
+   query di tab baru. Di halaman hasil Google, klik ikon ekstensi untuk membuka Side Panel, isi
+   **"Jumlah halaman"** (default 3, maks 10), lalu klik **"Scrape Halaman Ini"**. Ekstensi mengklik
+   tombol **Berikutnya** Google (`#pnnext`) halaman demi halaman di tab tersebut — menunggu reload /
+   navigasi SPA selesai — lalu scrape tiap halaman (berhenti saat CAPTCHA, tidak ada halaman
+   berikutnya, atau timeout, dan **"Batal scan"** membatalkan). Tautan ATS yang di-scrape disimpan ke
+   database lowongan lokal yang sama dan tampil di dashboard.
+9. **Picker ATS.** Di **"Pengaturan"** → **"Perusahaan ATS"**, buka picker lazy untuk mencari 21.136
+   URL ATS berdasarkan nama/URL dan jenisnya, lalu pilih hasilnya. Pemilihan massal dibatasi/dikonfirmasi
+   karena tiap perusahaan = satu request API saat scan; scan ATS memakai worker pool 5 dan bisa
+   dihentikan dengan **"Batal scan"**.
 
 Triage hanya mencakup lowongan yang lolos preferensi Anda, sehingga scan besar tidak berubah menjadi
 tagihan LLM yang besar. Satu lowongan di luar preferensi tetap bisa Anda triage manual dari tampilan
@@ -164,8 +189,10 @@ dirotasi.
 | Gejala | Penyebab | Solusi |
 |---|---|---|
 | "Tidak dapat terhubung ke provider LLM" | Host provider belum diizinkan, atau gateway custom menolak preflight CORS dari ekstensi | Buka **"Pengaturan"** lalu pakai **"Simpan"** / **"Tes Koneksi"** supaya ekstensi bisa meminta izin host. Gateway harus menerima permintaan dari origin `chrome-extension://`. |
-| Side Panel bilang content script belum aktif | Halaman dimuat sebelum ekstensi di-(re)load | Refresh halaman JobStreet, lalu klik ikon lagi. |
-| Klik ikon malah membuka tab, bukan Side Panel | Tab aktif bukan halaman JobStreet | Itu memang perilaku yang diinginkan: Side Panel hanya tersedia di `*.jobstreet.com`. |
+| Side Panel bilang content script belum aktif | Halaman dimuat sebelum ekstensi di-(re)load | Refresh halaman JobStreet atau Google, lalu klik ikon lagi. |
+| Klik ikon malah membuka tab, bukan Side Panel | Tab aktif bukan halaman JobStreet atau hasil Google | Itu memang perilaku yang diinginkan: Side Panel hanya tersedia di `*.jobstreet.com` dan `www.google.com/search*`. |
+| Google menampilkan CAPTCHA atau tanpa hasil | Terlalu banyak permintaan otomatis (terlalu banyak halaman), blokir CAPTCHA asli, atau query terlalu sempit | Selesaikan CAPTCHA di tab Google, turunkan **"Jumlah halaman"** (default 3), atau sesuaikan/sempitkan query. |
+| Scan ATS lambat atau kena HTTP 429 | Terlalu banyak perusahaan ATS dipilih sekaligus | Kurangi pilihan di picker, jaga scan tetap kecil, atau tekan **"Batal scan"**. |
 | Ekstensi masih berperilaku seperti build lama | Chrome belum me-reload ekstensi unpacked | `chrome://extensions` → **Reload** pada kartu ekstensi. |
 | Model/gateway tertentu mengembalikan respons kosong | Model reasoning bisa menghabiskan seluruh jatah token untuk blok thinking sehingga tidak ada teks tersisa | Pakai model non-reasoning, atau gateway yang mendukung mematikan thinking. Ekstensi sudah mencoba ulang sekali tanpa thinking. |
 | CV PDF ditolak sebagai tidak terbaca | PDF pindaian tanpa lapisan teks | Tempel teks CV-nya daripada mengunggah file. |
@@ -180,7 +207,7 @@ dirotasi.
 ```bash
 npm run dev          # mode dev WXT dengan hot reload
 npx tsc --noEmit     # cek tipe
-npx vitest run       # jalankan test suite (24 file, 200 test)
+npx vitest run       # jalankan test suite (33 file, 263 test)
 npm run build        # build produksi ke .output/chrome-mv3
 ```
 

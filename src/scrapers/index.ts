@@ -47,6 +47,28 @@ export interface ScanProgressEvent {
   error?: string;
 }
 
+/** Batas jumlah sumber yang di-fetch bersamaan (worker pool untuk banyak ATS). */
+export const SCAN_CONCURRENCY = 5;
+
+async function runWorkerPool<T>(
+  items: T[],
+  limit: number,
+  worker: (item: T) => Promise<void>,
+  signal?: AbortSignal,
+): Promise<void> {
+  let next = 0;
+  const size = Math.max(1, Math.min(limit, items.length));
+  const runners = Array.from({ length: size }, async () => {
+    while (true) {
+      if (signal?.aborted) return;
+      const idx = next++;
+      if (idx >= items.length) return;
+      await worker(items[idx]!);
+    }
+  });
+  await Promise.all(runners);
+}
+
 export async function runScan(
   prefs: WorkPreferences,
   onProgress?: (evt: ScanProgressEvent) => void,
@@ -79,36 +101,65 @@ export async function runScan(
   const maxPages = Math.min(10, Math.max(1, Math.ceil(prefs.scan.maxPostingsPerSource / 20)));
   const prefsHash = briefHash(prefs);
 
-  for (const source of sources) {
-    if (signal?.aborted) break;
+  // Kunci perSource ditentukan lebih dulu (urutan sumber) karena sumber yang
+  // berjalan bersamaan tidak boleh saling menimpa kunci yang sama.
+  const usedKeys = new Set(Object.keys(perSource));
+  const keyed = sources.map((source) => {
     const base = String(source.id);
-    const key = perSource[base] ? `${base}:${source.label}` : base;
-    onProgress?.({ source: key, status: 'start' });
-    try {
-      const jobs = await source.fetchJobs({
-        keywords,
-        maxPages,
-        maxPostings: prefs.scan.maxPostingsPerSource,
-        signal,
-      });
-      // Submission: seluruh hasil fetch disimpan (tidak ada pemotongan
-      // maxPostingsPerSource di sini) supaya "Semua (sebelum filter)" bisa
-      // menampilkan apa adanya; penyaringan preferensi terjadi lewat flag.
-      const { added } = await upsertJobs(jobs, {
-        predicate: (job) => matchesScanPreferences(job, prefs),
-        prefsHash,
-      });
-      perSource[key] = { fetched: jobs.length, added };
-      totalFetched += jobs.length;
-      totalAdded += added;
-      onProgress?.({ source: key, status: 'done', fetched: jobs.length, added });
-    } catch (err) {
-      if ((err as any)?.name === 'AbortError' && signal?.aborted) break;
-      const message = err instanceof Error ? err.message : String(err);
-      perSource[key] = { fetched: 0, added: 0, error: message };
-      onProgress?.({ source: key, status: 'error', error: message });
+    let key = base;
+    if (usedKeys.has(key)) {
+      const labelKey = `${base}:${source.label}`;
+      key = labelKey;
+      let n = 2;
+      while (usedKeys.has(key)) key = `${labelKey}#${n++}`;
     }
-  }
+    usedKeys.add(key);
+    return { source, key };
+  });
+
+  // Upsert dijalankan berurutan supaya dua sumber yang menemukan URL sama
+  // tidak balapan di unique index `url` Dexie.
+  let commitChain: Promise<void> = Promise.resolve();
+
+  await runWorkerPool(
+    keyed,
+    SCAN_CONCURRENCY,
+    async ({ source, key }) => {
+      if (signal?.aborted) return;
+      onProgress?.({ source: key, status: 'start' });
+      try {
+        const jobs = await source.fetchJobs({
+          keywords,
+          maxPages,
+          maxPostings: prefs.scan.maxPostingsPerSource,
+          signal,
+        });
+        // Submission: seluruh hasil fetch disimpan (tidak ada pemotongan
+        // maxPostingsPerSource di sini) supaya "Semua (sebelum filter)" bisa
+        // menampilkan apa adanya; penyaringan preferensi terjadi lewat flag.
+        let added = 0;
+        const commit = commitChain.then(async () => {
+          const res = await upsertJobs(jobs, {
+            predicate: (job) => matchesScanPreferences(job, prefs),
+            prefsHash,
+          });
+          added = res.added;
+        });
+        commitChain = commit.catch(() => {});
+        await commit;
+        perSource[key] = { fetched: jobs.length, added };
+        totalFetched += jobs.length;
+        totalAdded += added;
+        onProgress?.({ source: key, status: 'done', fetched: jobs.length, added });
+      } catch (err) {
+        if ((err as any)?.name === 'AbortError' && signal?.aborted) return;
+        const message = err instanceof Error ? err.message : String(err);
+        perSource[key] = { fetched: 0, added: 0, error: message };
+        onProgress?.({ source: key, status: 'error', error: message });
+      }
+    },
+    signal,
+  );
 
   const run: ScanRun = {
     startedAt,

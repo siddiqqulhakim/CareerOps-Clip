@@ -33,6 +33,13 @@ company ATS boards.
 - **JobStreet side panel** — open a JobStreet search or job detail page, click the extension icon, and
   scrape that page with one button. No aggressive scrolling or pagination automation: it reads the
   page you opened.
+- **Google Dork side panel** — generate ATS-focused Google queries from your preferences, open a
+  query in a new tab (Web-only `udm=14`, `filter=0`, age filter), then scrape the Google results page
+  from the side panel. Only ATS links (Greenhouse, Lever, Ashby, Workable, SmartRecruiters) are kept;
+  pagination is manual so it does not trigger CAPTCHAs.
+- **Lazy ATS company picker** — search the 21,136 bundled ATS board URLs by name/URL and ATS type
+  without bundling the data into the app script or rendering all rows at once. Bulk selection is
+  capped or confirmed, and scans run ATS sources with a concurrency limit of 5 plus a Cancel button.
 - **Local-first storage** — settings and CV in `chrome.storage.local`, job postings in IndexedDB.
 
 ---
@@ -52,6 +59,8 @@ This section is deliberately explicit, because a feature list alone would overst
 | Paginated job list | 50/page (25/50/100) |
 | LLM triage with verdict + reason | `PASS` / `MARGINAL` / `FAIL` / `SKIP` |
 | JobStreet scrape from the side panel | Reads the page you have open |
+| Google Dork generator + SERP scrape | ATS-only whitelist, manual pagination |
+| Lazy ATS picker (21,136 URLs) | Search/type filter, capped bulk select |
 | Mark as applied / hide a posting | Light tracking only |
 
 **Not available yet**
@@ -75,12 +84,17 @@ Settings → **"Sumber aktif"**.
 |---|---|
 | Kalibrr, Tech in Asia, RemoteOK, Remotive, Jobicy, Himalayas, WeWorkRemotely, WorkingNomads | NoDesk, Jobspresso, Arbeitnow, 4 Day Week, Startup Jobs, Hacker News "Who is hiring?" |
 
-**5 per-company ATS boards** (add company URLs in Settings → **"Perusahaan ATS"**):
-Greenhouse, Lever, Ashby, Workable, SmartRecruiters.
+**5 per-company ATS boards** (add company URLs in Settings → **"Perusahaan ATS"**, or use the lazy
+picker there): Greenhouse, Lever, Ashby, Workable, SmartRecruiters.
 
 **JobStreet** works differently on purpose. Its public API blocks external requests, so instead of
 scanning it server-side the extension reads the JobStreet page you already have open, through a content
 script you trigger from the side panel.
+
+**Google Dork** is a manual, page-by-page source. The extension builds queries from your target roles,
+remote scope/countries and posting age, opens `google.com/search` with `udm=14`, `filter=0` and `tbs`,
+and the side panel scrapes the open results page for whitelisted ATS links. It does not auto-paginate
+or auto-scroll, and stores results in the same job database as other sources.
 
 The repository also ships `data/ats-companies/` — 21,136 ATS board URLs collected from public company
 registries, ready to paste into the "Perusahaan ATS" field. This data is intentionally committed (it is
@@ -134,6 +148,17 @@ Then load it in Chrome:
 7. **JobStreet.** Open any JobStreet search or job detail page, click the extension icon — the side
    panel opens instead of a tab — then click **"Scrape JobStreet"**. Results from that session are
    listed in the panel, and **"Buka Dashboard"** takes you to the full list.
+8. **Google Dork.** In **"Scan & Triage"** use the **"Google Dork (Remote Global)"** section to open a
+   generated query in a new tab. On the Google results page click the extension icon to open the side
+   panel, set **"Jumlah halaman"** (default 3, max 10), then click **"Scrape Halaman Ini"**. The
+   extension clicks the Google **Next** button (`#pnnext`) page by page in that tab — waiting for
+   the reload/SPA navigation — and scrapes each page (it stops on CAPTCHA, no next page, or timeout,
+   and **"Batal scan"** aborts). Scraped ATS links are saved to the same local job database and appear
+   in the dashboard.
+9. **ATS picker.** In **"Pengaturan"** → **"Perusahaan ATS"**, open the lazy picker to search the
+   bundled 21,136 ATS URLs by name/URL and type, then select results. Bulk selection is capped or
+   confirmed because each company is one API request during a scan; ATS scans use a worker pool of 5
+   and can be stopped with **"Batal scan"**.
 
 Triage only ever covers postings that pass your preferences, so a large scan does not turn into a large
 LLM bill. You can still triage a single posting manually from the unfiltered view.
@@ -163,8 +188,10 @@ Treat your API key like a password. If it has ever been shared in plain text, ro
 | Symptom | Cause | Fix |
 |---|---|---|
 | "Tidak dapat terhubung ke provider LLM" | The provider host is not permitted, or a custom gateway rejects the extension's CORS preflight | Open **"Pengaturan"** and use **"Simpan"** / **"Tes Koneksi"** so the extension can request the host permission. A gateway must accept requests from a `chrome-extension://` origin. |
-| Side panel says the content script is not active | The page was loaded before the extension was (re)loaded | Reload the JobStreet page, then click the icon again. |
-| Clicking the icon opens a tab instead of the side panel | The active tab is not a JobStreet page | That is intended: the side panel is only offered on `*.jobstreet.com`. |
+| Side panel says the content script is not active | The page was loaded before the extension was (re)loaded | Reload the JobStreet or Google results page, then click the icon again. |
+| Clicking the icon opens a tab instead of the side panel | The active tab is not a JobStreet or Google results page | That is intended: the side panel is only offered on `*.jobstreet.com` and `www.google.com/search*`. |
+| Google returns a CAPTCHA or no results | Too many automated requests (too many pages), a real CAPTCHA block, or the query is too narrow | Solve the CAPTCHA in the Google tab, lower **"Jumlah halaman"** (default 3), or adjust/narrow the query. |
+| ATS scan is slow or returns HTTP 429 | Too many ATS companies selected at once | Reduce the selection in the picker, keep scans small, or press **"Batal scan"**. |
 | The extension still behaves like the old build | Chrome has not reloaded the unpacked extension | `chrome://extensions` → **Reload** on the extension card. |
 | A key or model from a gateway returns an empty response | Reasoning models can spend the whole token budget on a thinking block, leaving no text | Use a non-reasoning model, or a gateway that supports disabling thinking. The extension already retries once without thinking. |
 | PDF CV is rejected as unreadable | A scanned image PDF with no text layer | Paste the CV text instead of uploading the file. |
@@ -179,7 +206,7 @@ Treat your API key like a password. If it has ever been shared in plain text, ro
 ```bash
 npm run dev          # WXT dev mode with hot reload
 npx tsc --noEmit     # type check
-npx vitest run       # run the test suite (24 files, 200 tests)
+npx vitest run       # run the test suite (33 files, 263 tests)
 npm run build        # production build into .output/chrome-mv3
 ```
 

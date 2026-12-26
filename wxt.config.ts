@@ -1,8 +1,24 @@
+import path from 'node:path';
 import { defineConfig } from 'wxt';
 import tailwindcss from '@tailwindcss/vite';
 
+// Daftar perusahaan ATS (per jenis) di `data/ats-companies/` di-copy sebagai
+// public asset ekstensi secara LAZY oleh picker (`fetch(getURL(...))`), tidak
+// dibundel ke JS awal. `all.json` (gabungan 1,9 MB) sengaja tidak di-copy.
+const ATS_ASSET_KINDS = ['greenhouse', 'lever', 'ashby', 'workable', 'smartrecruiters'] as const;
+
 export default defineConfig({
   modules: ['@wxt-dev/module-react'],
+  hooks: {
+    'build:publicAssets': (wxt, files) => {
+      for (const kind of ATS_ASSET_KINDS) {
+        files.push({
+          absoluteSrc: path.resolve(wxt.config.root, 'data', 'ats-companies', `${kind}.json`),
+          relativeDest: `ats-companies/${kind}.json`,
+        });
+      }
+    },
+  },
   vite: () => ({
     plugins: [tailwindcss()],
   }),
@@ -47,6 +63,7 @@ export default defineConfig({
       'https://apply.workable.com/*',
       'https://api.smartrecruiters.com/*',
       'https://*.jobstreet.com/*',
+      'https://www.google.com/*',
     ],
     optional_host_permissions: ['https://*/*', 'http://*/*'],
     action: {

@@ -22,10 +22,11 @@ export type SourceId =
   | 'ashby'
   | 'workable'
   | 'smartrecruiters'
-  | 'jobstreet';
+  | 'jobstreet'
+  | 'google_dork';
 
 export type AtsSourceId = 'greenhouse' | 'lever' | 'ashby' | 'workable' | 'smartrecruiters';
-export type TabSourceId = 'jobstreet';
+export type TabSourceId = 'jobstreet' | 'google_dork';
 export type BoardSourceId = Exclude<SourceId, AtsSourceId | TabSourceId>;
 
 export interface AtsCompany {

@@ -16,6 +16,7 @@ import {
 } from '../../../src/core/preferences';
 import { getCv, getSettings } from '../../../src/core/storage';
 import { useStorageSync } from '../use-storage-sync';
+import AtsCompanyPicker from './AtsCompanyPicker';
 import SearchableMultiSelect from './SearchableMultiSelect';
 
 const SOURCE_LABELS: { id: BoardSourceId; label: string }[] = [
@@ -551,6 +552,10 @@ export default function PreferencesForm() {
             </button>
             {atsError && <p className="text-xs text-red-600">{atsError}</p>}
           </div>
+          <AtsCompanyPicker
+            selected={atsCompanies}
+            onChange={(next) => updateScan({ atsCompanies: next })}
+          />
         </div>
 
         {message && (
